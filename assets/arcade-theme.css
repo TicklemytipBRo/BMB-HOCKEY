@@ -269,3 +269,8 @@ input[type=range],input[type=checkbox]{accent-color:#a58bff}
 }
 @media(max-width:390px){body.mobileBuild .brandMonogram{display:none}body.mobileBuild .hero-intro{grid-template-columns:minmax(0,1fr) 84px}body.mobileBuild .hero-art img{width:62px}body.mobileBuild .hero-art{height:130px}body.mobileBuild .hero-art:before{width:80px;height:80px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Final live layout adjustments: six equal collector cards, compact utility docks. */
+@media(min-width:1250px){.specialEditionGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.specialEditionGrid .editionCaption{flex-wrap:wrap;align-items:flex-start;min-height:70px}}
+@media(min-width:901px) and (max-width:1249px){.specialEditionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){.commandDock b{display:none}.musicDock.collapsed{width:158px}.musicDock.collapsed .appleMark{font-size:10px;line-height:1.25}.musicDock.collapsed .small{font-size:9px}}
+.section-title{flex-wrap:wrap}
