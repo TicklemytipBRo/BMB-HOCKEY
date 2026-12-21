@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#07111f" />
+<meta name="theme-color" content="#251b42" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Ice Dynasty 26" />
 <meta name="format-detection" content="telephone=no" />
-<title>Ice Dynasty 26 — Mobile Edition</title>
+<title>BMB Hockey | Ice Dynasty 26</title>
 <style>
 :root{
   --bg:#050a12;--bg2:#091425;--panel:#0d1a2b;--panel2:#12243a;--line:#24405f;
@@ -460,6 +460,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 .editionAttributes b{display:block;font-size:18px}
 @media(max-width:600px){.specialBioContent{grid-template-columns:1fr;gap:4px}.specialBioArtwork{width:min(64%,210px);margin:auto}.specialBioDialog{padding:14px}.specialBioCopy{padding:7px 0}.specialEditionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.editionCaption{flex-wrap:wrap}.editionCaption small{font-size:9px}.editionCaption b{font-size:11px}.editionBioButton{padding:5px 7px}}
 </style>
+<link rel="stylesheet" href="assets/arcade-theme.css">
 </head>
 <body>
 <div id="startScreen" class="startScreen show" aria-label="Ice Dynasty start screen">
@@ -476,12 +477,12 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
     </div>
     <div class="startTip" id="startTip">32 clubs. 82 games. One Cup.</div>
   </div>
-  <div class="startFooter"><span>WATERGLASS ENGINE</span><span>CAREER EXPANSION INSTALLED</span><span>LIVE LEAGUE SIM</span></div>
+  <div class="startFooter"><span>BMB HOCKEY</span><span>32 NHL TEAMS</span><span>LIVE LEAGUE SIM</span></div>
 </div>
 
 <div id="modeSelect" class="modeSelect">
   <div class="modeShell">
-    <div class="small">SELECT EXPERIENCE</div><h1>Where do you want to play?</h1><p class="sub">Both modes use the same team-colored Waterglass presentation, but they have separate progression.</p>
+    <div class="small">SELECT EXPERIENCE</div><h1>Where do you want to play?</h1><p class="sub">Manage a franchise or build your own player career. Each mode has separate progression.</p>
     <div class="modeCards">
       <button class="modeCard franchiseMode" onclick="chooseMainMode('franchise')"><div class="modeIcon">🏆</div><div><span>FRANCHISE DYNASTY</span><small>Cards • 32-team season • playoffs • draft • GM systems</small></div><b>ENTER →</b></button>
       <button class="modeCard bapMode" onclick="chooseMainMode('beapro')"><div class="modeIcon">⭐</div><div><span>BE A PRO: CAREER</span><small>Create a player • earn coach trust • train • climb lines • chase awards</small></div><b>ENTER →</b></button>
@@ -493,8 +494,8 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 <div id="tutorial" class="tutorialOverlay"></div>
 <div class="app">
 <header class="top">
-  <div><div class="brand">🏒 ICE <b>DYNASTY 26</b></div><div class="sub">Hockey GM • Card Collection • Season Simulator</div></div>
-  <div class="wallet"><div class="pill">🪙 <span id="coins">5000</span></div><div class="pill">🃏 <span id="count">0</span></div><div class="pill">🔥 <span id="chemistry">0</span> CHEM</div></div>
+  <div class="brandLockup"><span class="brandMonogram" aria-hidden="true">BMB</span><div><div class="brand">ICE <b>DYNASTY</b> 26</div><div class="sub">BMB Hockey • Franchise & Career</div></div></div>
+  <div class="wallet"><div class="pill" aria-label="Coins">● <span id="coins">5000</span><small>COINS</small></div><div class="pill" aria-label="Cards">◆ <span id="count">0</span><small>CARDS</small></div><div class="pill" aria-label="Chemistry">✦ <span id="chemistry">0</span><small>CHEM</small></div></div>
 </header>
 <div class="broadcastTicker"><b>DYNASTY LIVE</b><div class="tickerTrack" id="tickerTrack"><span>Welcome to Ice Dynasty 26.</span></div></div>
 <nav class="tabs" id="tabs"></nav>
@@ -502,13 +503,16 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 <section id="home" class="page active">
   <div class="hero">
     <div class="panel hero-main">
-      <div class="small">FRANCHISE HUB</div>
-      <h1>Build your club.<br><span>Chase the Cup.</span></h1>
-      <p class="sub">Collect stars, build chemistry, complete objectives, simulate full games, and survive four best-of-seven playoff rounds.</p>
+      <div class="hero-intro">
+       <div class="hero-copy"><div class="small">FRANCHISE HUB</div>
+       <h1>Build your club.<br><span>Chase the Cup.</span></h1>
+       <p class="sub">Collect your favorite stars. Build your lines. Take your team all the way.</p></div>
+       <div class="hero-art" aria-hidden="true"><img src="assets/cards/mcdavid-special.webp" alt=""><img src="assets/cards/draisaitl-germany-totw.webp" alt=""></div>
+      </div>
       <div class="buttons"><button class="btn gold" onclick="openPack('elite')">✨ Elite Pack</button><button class="btn green" onclick="quickPlay()">▶ Quick Play</button><button class="btn secondary" onclick="startTutorial(true)">❓ Tutorial</button></div>
       <div class="kpis"><div class="kpi"><span class="small">Team</span><strong id="homeTeam">—</strong></div><div class="kpi"><span class="small">Record</span><strong id="homeRecord">0-0</strong></div><div class="kpi"><span class="small">Collection</span><strong id="homeCards">0</strong></div><div class="kpi"><span class="small">Objectives</span><strong id="homeObj">0/0</strong></div></div>
     </div>
-    <div class="panel">
+    <div class="panel next-panel">
       <div class="small">NEXT MOVE</div><h2 id="nextTitle">Choose your franchise</h2><p class="sub" id="nextText">Your tutorial manager can set your team before teaching the rest of the game.</p>
       <div id="homeRosterPreview" class="notice">No franchise selected yet.</div>
       <div class="buttons"><button class="btn" onclick="show('team')">Manage Team</button><button class="btn secondary" onclick="show('objectives')">Objectives</button></div>
@@ -518,10 +522,10 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
   <div class="panel" style="margin-top:15px"><div class="section-title"><div><div class="small">LEAGUE WIRE</div><h2>Latest News</h2></div><button class="btn secondary" onclick="show('news')">Open Newsroom</button></div><div id="homeNews"></div></div>
 </section>
 
-<section id="packs" class="page"><div class="panel"><div class="section-title"><div><div class="small">STORE</div><h2>Pack Central</h2></div><div class="sub">Animated reveals • special cards • duplicate rewards</div></div><div class="mini-grid">
-<div class="panel"><h2>🥉 Pro Pack</h2><p>5 cards • 350 coins</p><p class="sub">Solid chance at rare players.</p><button class="btn" onclick="openPack('pro')">Open Pack</button></div>
-<div class="panel"><h2>🥇 Elite Pack</h2><p>5 cards • 1000 coins</p><p class="sub">Higher elite odds. 25% chance per card of any collector edition.</p><button class="btn gold" onclick="openPack('elite')">Open Elite</button></div>
-<div class="panel"><h2>🎁 Daily Pack</h2><p>3 cards • FREE</p><p class="sub">One free pack per day.</p><button class="btn green" onclick="openPack('daily')">Claim Daily</button></div>
+<section id="packs" class="page"><div class="panel"><div class="section-title"><div><div class="small">STORE</div><h2>Pack Central</h2></div><div class="sub">Animated reveals • special cards • duplicate rewards</div></div><div class="mini-grid pack-store">
+<div class="panel pack-offer pro"><span class="pack-graphic" aria-hidden="true">PRO</span><h2>Pro Pack</h2><p class="pack-price">5 cards · 350 coins</p><p class="sub">Collect NHL players and find rare cards.</p><button class="btn" onclick="openPack('pro')">Open Pack</button></div>
+<div class="panel pack-offer elite-offer"><span class="pack-graphic" aria-hidden="true">ELITE</span><h2>Elite Pack</h2><p class="pack-price">5 cards · 1000 coins</p><p class="sub">25% chance per card of a collector edition.</p><button class="btn gold" onclick="openPack('elite')">Open Elite</button></div>
+<div class="panel pack-offer daily"><span class="pack-graphic" aria-hidden="true">DAILY</span><h2>Daily Pack</h2><p class="pack-price">3 cards · FREE</p><p class="sub">One free pack every day.</p><button class="btn green" onclick="openPack('daily')">Claim Daily</button></div>
 </div><p class="sub" id="rosterSnapshotInfo"></p><div class="specialEditionPanel"><div class="section-title"><div><div class="small">ELITE PACK EXCLUSIVES</div><h2>Collector Cards</h2></div></div><p class="sub">Tap any card for its special bio. Each Elite Pack card has a 25% combined collector edition chance; six editions are equally likely (about 4.17% each).</p><div class="specialEditionGrid" id="specialEditionShowcase"></div></div></div></section>
 
 <section id="collection" class="page"><div class="panel"><div class="section-title"><div><div class="small">MY CLUB</div><h2>Collection</h2></div><div id="collectionValue" class="pill">Value: 0</div></div><div class="filters"><input id="search" placeholder="Search player or team…" oninput="renderCollection()"><select id="sort" onchange="renderCollection()"><option value="ovr">Overall</option><option value="name">Name</option><option value="pts">Points</option><option value="rarity">Rarity</option></select><select id="filterPos" onchange="renderCollection()"><option value="">All positions</option><option>C</option><option>LW</option><option>RW</option><option>D</option><option>G</option></select><select id="filterEdition" onchange="renderCollection()"><option value="">All card editions</option><option value="exclusive">Collector editions</option><option value="standard">Other cards</option></select></div><div id="collectionGrid" class="grid"></div></div></section>
@@ -650,7 +654,9 @@ const state=saved||{coins:5000,collection:[],userTeam:null,roster:[],teams:fresh
 state.teams=Object.assign(freshTeams(),state.teams||{});state.stats=Object.assign({packs:0,games:0,wins:0},state.stats||{});state.claimed=state.claimed||[];state.collection=state.collection||[];state.roster=state.roster||[];state.news=state.news||[];state.injuries=state.injuries||[];state.lastLeagueSlate=state.lastLeagueSlate||[];state.year=state.year||1;state.phase=state.phase||'regular';state.seasonDay=state.seasonDay||state.seasonGames||0;state.playoffDay=state.playoffDay||0;state.draftCompleted=!!state.draftCompleted;state.musicUrl=state.musicUrl||'';state.awards=state.awards||[];
 if(state.engineVersion!==ENGINE_VERSION){state.engineVersion=ENGINE_VERSION;}
 const tabs=[['home','Home'],['packs','Packs'],['collection','Collection'],['team','Team'],['season','Season'],['news','News'],['playoffs','Playoffs'],['awards','Awards'],['draft','Draft'],['objectives','Objectives'],['help','Help']];
-document.getElementById('tabs').innerHTML=tabs.map(([id,label],i)=>`<button class="tab ${i===0?'active':''}" onclick="show('${id}')">${label}</button>`).join('');
+const arcadeNavIcons={home:'⌂',packs:'▰',collection:'▦',team:'◆',beapro:'★',season:'◷',news:'≋',playoffs:'🏆',awards:'✦',draft:'⇧',objectives:'◎',help:'?',settings:'⚙'};
+function arcadeTabMarkup([id,label],active='home'){return `<button class="tab ${id===active?'active':''}" onclick="show('${id}')" aria-label="${label}"><span class="navIcon" aria-hidden="true">${arcadeNavIcons[id]||'•'}</span><span class="navLabel">${label}</span></button>`}
+document.getElementById('tabs').innerHTML=tabs.map(t=>arcadeTabMarkup(t)).join('');
 
 function applyTeamTheme(teamName=state.userTeam){const ab=teamName?TEAMS[teamName]:null,t=TEAMTHEMES[ab]||['#1d74d6','#07182c','#f7fbff'];const root=document.documentElement;root.style.setProperty('--team-primary',t[0]);root.style.setProperty('--team-secondary',t[1]);root.style.setProperty('--team-accent',t[2]);document.body.dataset.team=ab||'NHL';}
 function phaseIndex(){return state.phase==='regular'?0:state.phase==='playoffs'?1:state.phase==='awards'?2:state.phase==='offseason'?3:0}
@@ -1066,7 +1072,7 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');
 // Tabs and routing.
 if(!tabs.some(t=>t[0]==='beapro'))tabs.splice(4,0,['beapro','Be A Pro']);
 if(!tabs.some(t=>t[0]==='settings'))tabs.push(['settings','Settings']);
-function rebuildTabs(){document.getElementById('tabs').innerHTML=tabs.map(([id,label],i)=>`<button class="tab ${id==='home'?'active':''}" onclick="show('${id}')">${label}</button>`).join('')}
+function rebuildTabs(){document.getElementById("tabs").innerHTML=tabs.map(t=>arcadeTabMarkup(t)).join("")}
 rebuildTabs();
 const oldShow=show;
 show=function(id){if(id!=='match'&&typeof liveGameToken!=='undefined')liveGameToken++;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',tabs[i]?.[0]===id));window.scrollTo({top:0,behavior:state.settings.motion==='reduced'?'auto':'smooth'});if(id==='collection')renderCollection();if(id==='team')renderTeam();if(id==='draft')renderDraft();if(id==='season')renderStandings();if(id==='news')renderNews();if(id==='playoffs')renderPlayoffs();if(id==='objectives')renderObjectives();if(id==='awards')renderAwards();if(id==='help')renderHelp();if(id==='beapro')renderBeAPro();if(id==='settings')renderSettings();renderSeasonCycle();renderTicker();};
@@ -1341,7 +1347,7 @@ setTimeout(()=>{if(!window.__introCleared)document.getElementById('tutorial')?.c
   document.documentElement.dataset.mobileEdition=MOBILE_VERSION;
 
   // Mark the game as mobile without changing any underlying save-game keys.
-  try{document.title='Ice Dynasty 26 — Mobile Edition';}catch(e){}
+  try{document.title='BMB Hockey | Ice Dynasty 26';}catch(e){}
 
   const navItems=[
     ['home','⌂','Home'],
@@ -1541,7 +1547,8 @@ setTimeout(()=>{if(!window.__introCleared)document.getElementById('tutorial')?.c
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{prepareMobileTables();bindMobileLineup();},120);});
   window.addEventListener('orientationchange',()=>setTimeout(()=>{prepareMobileTables();bindMobileLineup();},240));
 })();
-</script>\n
+</script>
+
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
