@@ -610,7 +610,73 @@ function draft(i){if(state.phase!=='offseason'){toast('Draft night has not start
 function draftBest(){if(state.phase!=='offseason'){toast('The draft opens in the offseason.');return}if(state.draftCompleted){toast('Your pick is already complete.');return}if(!state.draft.length)generateDraft(true);const i=state.draft.reduce((best,p,j,a)=>p.ovr+p.potential/4>a[best].ovr+a[best].potential/4?j:best,0);draft(i);}
 function generateScore(home,away){const hp=teamPower(home),ap=teamPower(away);let hg=Math.max(0,Math.round(2.9+(hp-ap)/10+(Math.random()-.5)*4.5)),ag=Math.max(0,Math.round(2.7+(ap-hp)/10+(Math.random()-.5)*4.5));let ot=false;if(hg===ag){ot=true;if(Math.random()<.5)hg++;else ag++;}return {home,away,hg,ag,ot,competition:state.phase==='playoffs'?'playoffs':'regular'};}
 function applyResult(g){const h=state.teams[g.home],a=state.teams[g.away];h.gp++;a.gp++;h.gf+=g.hg;h.ga+=g.ag;a.gf+=g.ag;a.ga+=g.hg;if(g.hg>g.ag){h.wins++;h.pts+=2;if(g.ot){a.otl++;a.pts++;}else a.losses++;}else{a.wins++;a.pts+=2;if(g.ot){h.otl++;h.pts++;}else h.losses++;}if(g.home===state.userTeam||g.away===state.userTeam){state.stats.games++;const userWon=(g.home===state.userTeam&&g.hg>g.ag)||(g.away===state.userTeam&&g.ag>g.hg);if(userWon)state.stats.wins++;state.seasonGames++;state.lastGame=g;}}
-function buildGameEvents(g){const rand=a=>a[Math.floor(Math.random()*a.length)],skaters=team=>{const ab=TEAMS[team],real=PLAYERS.filter(p=>p.team===ab&&p.pos!=='G').map(p=>p.name);return real.length?real:[`${ab} First-Line Forward`,`${ab} Second-Line Forward`,`${ab} Top Defenseman`,`${ab} Checking Forward`]},goalie=team=>{const ab=TEAMS[team],real=PLAYERS.filter(p=>p.team===ab&&p.pos==='G').map(p=>p.name);return real[0]||`${ab} Goaltender`},other=(team,name)=>{const pool=skaters(team).filter(x=>x!==name);return rand(pool.length?pool:skaters(team))},fmt=sec=>sec>=3600?`OT ${String(Math.floor((sec-3600)/60)).padStart(2,'0')}:${String((sec-3600)%60).padStart(2,'0')}`:`Minute ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;const events=[];let seq=0;const add=(sec,type,text,team=null,primary=null,secondary=null)=>events.push({sec,seq:seq++,type,time:fmt(sec),text,team,primary,secondary});const openerH=rand(skaters(g.home)),openerA=rand(skaters(g.away));add(1,'faceoff',`Puck drop — ${openerH} and ${openerA} battle for the opening draw.`,g.home,openerH,openerA);const regulationWinner=g.hg>g.ag?g.home:g.away;let homeGoals=g.hg,awayGoals=g.ag;if(g.ot){if(regulationWinner===g.home)homeGoals--;else awayGoals--;}const goalSlots=[];for(let i=0;i<homeGoals;i++)goalSlots.push({team:g.home,sec:90+Math.floor(Math.random()*3380)});for(let i=0;i<awayGoals;i++)goalSlots.push({team:g.away,sec:90+Math.floor(Math.random()*3380)});goalSlots.forEach(x=>{const scorer=rand(skaters(x.team)),opp=x.team===g.home?g.away:g.home,assist=Math.random()<.78?other(x.team,scorer):null;add(x.sec,'goal',rand([`GOAL! ${scorer} scores for ${x.team}${assist?` from ${assist}`:''}.`,`${x.team} strikes — ${scorer} finishes the chance${assist?` after a feed from ${assist}`:''}.`,`${scorer} beats ${goalie(opp)} and puts ${x.team} on the board.`]),x.team,scorer,assist);});const eventCount=46+Math.floor(Math.random()*18);for(let i=0;i<eventCount;i++){const sec=20+Math.floor(Math.random()*3550),team=Math.random()<.5?g.home:g.away,opp=team===g.home?g.away:g.home,p=rand(skaters(team)),q=rand(skaters(opp)),r=Math.random();if(r<.21)add(sec,'hit',rand([`${p} hits ${q} along the boards.`,`${p} steps into ${q} with a clean body check.`,`${q} absorbs a hit from ${p} near the wall.`,`${p} closes the gap and bumps ${q} off the puck.`]),team,p,q);else if(r<.45)add(sec,'shot',rand([`${p} fires a wrist shot — ${goalie(opp)} makes the save.`,`${p} snaps a shot from the circle; stopped by ${goalie(opp)}.`,`${p} sends the puck on net and ${goalie(opp)} turns it aside.`,`${p} walks into the slot and tests ${goalie(opp)}.`]),team,p,goalie(opp));else if(r<.58)add(sec,'block',rand([`${q} blocks ${p}'s shot before it reaches the crease.`,`${p}'s attempt is blocked in traffic by ${q}.`,`${q} gets into the lane and denies ${p}.`]),opp,q,p);else if(r<.68)add(sec,'faceoff',`${p} wins an offensive-zone faceoff against ${q}.`,team,p,q);else if(r<.78)add(sec,'turnover',rand([`${p} forces a turnover and ${team} starts the rush.`,`${q} loses possession under pressure from ${p}.`,`${p} strips ${q} and immediately moves the puck up ice.`]),team,p,q);else if(r<.89)add(sec,'save',rand([`${goalie(opp)} freezes the puck after pressure from ${p}.`,`${goalie(opp)} kicks away ${p}'s low shot.`,`${goalie(opp)} tracks ${p}'s release through traffic and holds on.`]),opp,goalie(opp),p);else add(sec,'penalty',rand([`Penalty to ${p}: tripping, two minutes.`,`Penalty to ${p}: holding, two minutes.`,`${p} is called for interference. ${opp} goes to the power play.`,`Officials send ${p} to the box for hooking.`]),team,p,q);}if(g.ot){const sec=3610+Math.floor(Math.random()*250),winner=g.hg>g.ag?g.home:g.away,loser=winner===g.home?g.away:g.home,scorer=rand(skaters(winner));add(sec,'goal',`OVERTIME WINNER! ${scorer} scores for ${winner} to end it.`,winner,scorer,goalie(loser));}events.sort((a,b)=>a.sec-b.sec||a.seq-b.seq);events.push({sec:9999,seq:seq++,type:'final',time:'FINAL',text:`Final: ${g.home} ${g.hg}, ${g.away} ${g.ag}${g.ot?' (OT)':''}`,team:g.hg>g.ag?g.home:g.away,primary:null,secondary:null});return events;}
+function buildGameEvents(g){
+  const rand=a=>a[Math.floor(Math.random()*a.length)];
+  const roster=team=>PLAYERS.filter(p=>p.team===TEAMS[team]);
+  const skaters=team=>roster(team).filter(p=>p.pos!=='G');
+  const goalies=team=>roster(team).filter(p=>p.pos==='G');
+  const fallbackSkaters=team=>[{name:TEAMS[team]+' First-Line Forward',pos:'F'},{name:TEAMS[team]+' Second-Line Forward',pos:'F'},{name:TEAMS[team]+' Top Defenseman',pos:'D'},{name:TEAMS[team]+' Checking Forward',pos:'F'}];
+  const names=team=>{const a=skaters(team);return a.length?a:fallbackSkaters(team)};
+  const goalieNames=team=>{const a=goalies(team);return a.length?a:[{name:TEAMS[team]+' Goaltender',pos:'G'}]};
+  const other=(team,p)=>{const pool=names(team).filter(x=>x.name!==p.name);return rand(pool.length?pool:names(team))};
+  const fmt=sec=>sec>=3600?'OT '+String(Math.floor((sec-3600)/60)).padStart(2,'0')+':'+String((sec-3600)%60).padStart(2,'0'):'Minute '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const events=[];let seq=0;
+  const add=(sec,type,text,team=null,primary=null,secondary=null)=>events.push({sec,seq:seq++,type,time:fmt(sec),text,team,primary,secondary});
+  const H=names(g.home),A=names(g.away),GH=goalieNames(g.home),GA=goalieNames(g.away);
+  const allSkaters=[{team:g.home,list:H,opp:g.away,opponents:A},{team:g.away,list:A,opp:g.home,opponents:H}];
+  add(1,'faceoff','Opening draw — '+rand(H).name+' and '+rand(A).name+' battle for possession.',g.home,rand(H).name,rand(A).name);
+  // Every listed skater is guaranteed an on-ice action in this gamecast.
+  allSkaters.forEach(side=>{
+    side.list.forEach((p,i)=>{
+      const q=rand(side.opponents),sec=35+Math.floor(Math.random()*3500),r=Math.random(),n=p.name;
+      if(r<.18)add(sec,'shot',n+' gets involved early and sends a shot toward the net.',side.team,n,rand(side.opp===g.home?GH:GA).name);
+      else if(r<.34)add(sec,'hit',n+' finishes a strong, clean check on '+q.name+' along the boards.',side.team,n,q.name);
+      else if(r<.50)add(sec,'pass',n+' makes a crisp breakout pass to '+q.name+'.',side.team,n,q.name);
+      else if(r<.65)add(sec,'block',n+' gets into the shooting lane and blocks '+q.name+'\'s attempt.',side.opp,q.name,n);
+      else if(r<.80)add(sec,'faceoff',n+' wins a key faceoff against '+q.name+'.',side.team,n,q.name);
+      else if(r<.90)add(sec,'turnover',n+' pressures '+q.name+' and creates a turnover.',side.team,n,q.name);
+      else add(sec,'rush',n+' carries the puck through the neutral zone and creates an odd-man rush with '+q.name+'.',side.team,n,q.name);
+    });
+  });
+  // Give every rostered goalie a visible moment; the primary goalie also handles most game action.
+  [[g.home,GH,g.away,A],[g.away,GA,g.home,H]].forEach(([team,list,opp,attackers])=>{
+    list.forEach((goalie,i)=>{
+      const shooter=rand(attackers);
+      add(80+Math.floor(Math.random()*3400),'save',goalie.name+' tracks '+shooter.name+'\'s attempt and makes the stop.',team,goalie.name,shooter.name);
+    });
+  });
+  let homeGoals=g.hg,awayGoals=g.ag;
+  if(g.ot){if(g.hg>g.ag)homeGoals--;else awayGoals--;}
+  [[g.home,homeGoals,g.away,GA],[g.away,awayGoals,g.home,GH]].forEach(([team,count,opp,oppGoalies])=>{
+    for(let i=0;i<count;i++){
+      const scorer=rand(names(team)),support=names(team).filter(p=>p.name!==scorer.name),assist=Math.random()<.82?rand(support).name:null,keeper=rand(oppGoalies).name;
+      const sec=100+Math.floor(Math.random()*3300);
+      add(sec,'goal',team+' goal! '+scorer.name+' finishes the play'+(assist?' after a setup from '+assist:'')+', beating '+keeper+'.',team,scorer.name,assist||keeper);
+    }
+  });
+  // Additional varied shifts make the play-by-play feel like a full game, not a short highlight reel.
+  const actionCount=58+Math.floor(Math.random()*24);
+  for(let i=0;i<actionCount;i++){
+    const team=Math.random()<.5?g.home:g.away,opp=team===g.home?g.away:g.home,p=rand(names(team)),q=rand(names(opp)),keeper=rand(goalieNames(opp)),r=Math.random(),sec=20+Math.floor(Math.random()*3550);
+    if(r<.13)add(sec,'hit',p.name+' separates '+q.name from the puck with a clean shoulder check.',team,p.name,q.name);
+    else if(r<.27)add(sec,'shot',p.name+' snaps a quick shot on '+keeper.name+'.',team,p.name,keeper.name);
+    else if(r<.39)add(sec,'save',keeper.name+' makes a controlled save on '+p.name+' and covers the rebound.',opp,keeper.name,p.name);
+    else if(r<.49)add(sec,'block',q.name+' sacrifices the lane to block '+p.name+'\'s shot.',opp,q.name,p.name);
+    else if(r<.59)add(sec,'pass',p.name+' threads a pass through traffic to '+rand(names(team)).name+'.',team,p.name,q.name);
+    else if(r<.68)add(sec,'faceoff',p.name+' wins the draw against '+q.name+'.',team,p.name,q.name);
+    else if(r<.77)add(sec,'turnover',p.name+' forces a turnover from '+q.name+' and turns play up ice.',team,p.name,q.name);
+    else if(r<.85)add(sec,'rush',p.name+' drives wide, cuts toward the slot and creates a scoring chance.',team,p.name,q.name);
+    else if(r<.92)add(sec,'penalty','Penalty to '+p.name+': two minutes for a minor infraction.',team,p.name,q.name);
+    else add(sec,'hit',q.name+' finishes a strong defensive check on '+p.name+'.',opp,q.name,p.name);
+  }
+  if(g.ot){
+    const sec=3610+Math.floor(Math.random()*250),winner=g.hg>g.ag?g.home:g.away,loser=winner===g.home?g.away:g.home,scorer=rand(names(winner)),keeper=rand(goalieNames(loser));
+    add(sec,'goal','OVERTIME WINNER! '+scorer.name+' scores for '+winner+' to end it past '+keeper.name+'.',winner,scorer.name,keeper.name);
+  }
+  events.sort((a,b)=>a.sec-b.sec||a.seq-b.seq);
+  events.push({sec:9999,seq:seq++,type:'final',time:'FINAL',text:'Final: '+g.home+' '+g.hg+', '+g.away+' '+g.ag+(g.ot?' (OT)':''),team:g.hg>g.ag?g.home:g.away,primary:null,secondary:null});
+  return events;
+}
 function showGamecast(g){if(!g.events)g.events=buildGameEvents(g);show('match');liveGameToken++;liveGame=g;liveGameIndex=0;liveGamePaused=false;liveGameSpeed=1;liveScore={home:0,away:0};renderLiveScoreboard(null);const shotsH=Math.max(g.hg+18,25+Math.floor(Math.random()*18)),shotsA=Math.max(g.ag+18,25+Math.floor(Math.random()*18)),hitsH=14+Math.floor(Math.random()*22),hitsA=14+Math.floor(Math.random()*22),ppH=Math.floor(Math.random()*4),ppA=Math.floor(Math.random()*4);document.getElementById('gameStats').innerHTML=`<div class="seriesRow"><span>Projected Shots</span><b>${shotsH} — ${shotsA}</b></div><div class="seriesRow"><span>Projected Hits</span><b>${hitsH} — ${hitsA}</b></div><div class="seriesRow"><span>Power Plays</span><b>${Math.min(ppH,g.hg)}/4 — ${Math.min(ppA,g.ag)}/4</b></div><div class="seriesRow"><span>Faceoff %</span><b>${45+Math.floor(Math.random()*12)}% — ${45+Math.floor(Math.random()*12)}%</b></div><div class="notice" style="margin-top:10px">Events arrive one at a time. The delay is recalculated after every event from the hockey-clock gap plus a fresh random variation, so the feed never runs at one fixed interval.</div>`;renderAroundLeague();document.getElementById('eventLog').innerHTML='';document.getElementById('pauseGameBtn').textContent='Pause';document.getElementById('liveState').textContent='LIVE';renderCurrentEvent(null);runNextLiveEvent(liveGameToken);}
 let liveGameToken=0,liveGame=null,liveGameIndex=0,liveGamePaused=false,liveGameSpeed=1,liveScore={home:0,away:0};
 function renderLiveScoreboard(e){if(!liveGame)return;const final=e?.type==='final',clock=final?(liveGame.ot?'FINAL • OT':'FINAL'):(e?.time||'00:00'),comp=liveGame.competition==='playoffs'?'PLAYOFFS':liveGame.competition==='exhibition'?'EXHIBITION':`GAME DAY ${state.seasonDay}`;document.getElementById('scoreboard').innerHTML=`<div class="clock">${clock} • ${comp}</div><div class="scoreline"><div class="teamScore">${TEAMS[liveGame.home]}<div class="sub">${liveGame.home}</div></div><div class="scoreNum">${final?liveGame.hg:liveScore.home} — ${final?liveGame.ag:liveScore.away}</div><div class="teamScore">${TEAMS[liveGame.away]}<div class="sub">${liveGame.away}</div></div></div>`;}
