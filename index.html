@@ -494,7 +494,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 
 <section id="news" class="page"><div class="panel"><div class="section-title"><div><div class="small">LEAGUE WIRE</div><h2>Newsroom</h2></div><div id="newsCount" class="pill">0 stories</div></div><div class="filters"><select id="newsFilter" onchange="newsVisible=120;renderNews()"><option value="all">All news</option><option value="score">Scores</option><option value="trade">Trades</option><option value="injury">Injuries</option><option value="draft">Draft</option><option value="league">League</option></select><button class="btn secondary" onclick="newsVisible+=120;renderNews()">Load Older Stories</button></div><div class="notice">Every league game posts a final-score story here. Simulated trades, injuries, playoff updates, and draft news are added as they happen.</div><div id="newsFeed" class="newsFeed"></div></div></section>
 
-<section id="match" class="page"><div class="panel"><div class="section-title"><div><div class="small">LIVE GAMECAST</div><h2>Step-by-Step Match Simulation</h2></div><button class="btn secondary" onclick="backFromGamecast()">Back</button></div><div id="scoreboard" class="scoreboard"></div><div class="gameControls"><button class="btn secondary" id="pauseGameBtn" onclick="toggleLivePause()">Pause</button><button class="btn secondary" onclick="setGameSpeed(1)">1×</button><button class="btn secondary" onclick="setGameSpeed(2)">2×</button><button class="btn secondary" onclick="setGameSpeed(4)">4×</button><button class="btn" onclick="finishGamecastNow()">Finish Now</button></div><div class="matchGridPro"><div id="currentEventVisual" class="eventVisual"><div class="eventPortrait"><img class="logoFallback" alt="Game event" src="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg"></div><div class="eventVisualText"><div class="eventHeroType">Waiting for puck drop</div><b>Your next event will appear here.</b></div></div><div class="panel"><div class="section-title"><h3>Play-by-Play</h3><div id="liveState" class="small livePulse">LIVE</div></div><div id="eventLog" class="eventlog"></div></div><div class="panel"><h3>Game Stats</h3><div id="gameStats"></div></div></div><div class="panel" style="margin-top:13px"><div class="section-title"><div><div class="small">SAME NIGHT</div><h3>Around the League</h3></div></div><div id="aroundLeague" class="slateGrid"></div></div></div></section>
+<section id="match" class="page"><div class="panel"><div class="section-title"><div><div class="small">LIVE GAMECAST</div><h2>Step-by-Step Match Simulation</h2></div><button class="btn secondary" onclick="backFromGamecast()">Back</button></div><div id="scoreboard" class="scoreboard"></div><div class="gameControls"><button class="btn secondary" id="pauseGameBtn" onclick="toggleLivePause()">Pause</button><button class="btn secondary" onclick="setGameSpeed(1)">1×</button><button class="btn secondary" onclick="setGameSpeed(2)">2×</button><button class="btn secondary" onclick="setGameSpeed(4)">4×</button><button class="btn" onclick="finishGamecastNow()">Finish Now</button></div><div class="matchGridPro"><div id="currentEventVisual" class="eventVisual"><div class="eventPortrait"><img class="logoFallback" alt="Game event" src="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg"></div><div class="eventVisualText"><div class="eventHeroType">Waiting for puck drop</div><b>Your next event will appear here.</b></div></div><div class="panel"><div class="section-title"><h3>Play-by-Play</h3><div id="liveState" class="small livePulse">LIVE</div></div><div id="eventLog" class="eventlog"></div></div><div class="panel"><h3>Game Stats</h3><div id="gameStats"></div></div></div><div id="gamecastBoxScore" class="panel" style="margin-top:13px"></div><div class="panel" style="margin-top:13px"><div class="section-title"><div><div class="small">SAME NIGHT</div><h3>Around the League</h3></div></div><div id="aroundLeague" class="slateGrid"></div></div></div></section>
 
 <section id="playoffs" class="page"><div class="panel"><div class="section-title"><div><div class="small">POSTSEASON</div><h2>Stanley Cup Playoffs</h2></div><button class="btn gold" onclick="simPlayoffStep()">Sim Next Playoff Game</button></div><div id="bracket"></div></div></section>
 
@@ -582,7 +582,7 @@ function openAppleMusic(){if(!state.musicUrl){toast('Load an Apple Music playlis
 function toggleMusicDock(){document.getElementById('musicDock')?.classList.toggle('collapsed')}
 function prospectAvatarData(p){const initials=(p.name||'PR').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(),theme=TEAMTHEMES[p.team]||TEAMTHEMES.DRAFT;const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${theme[0]}"/><stop offset="1" stop-color="${theme[1]}"/></linearGradient></defs><rect width="360" height="360" rx="44" fill="url(#g)"/><circle cx="180" cy="132" r="70" fill="white" opacity=".2"/><path d="M70 340c8-92 49-137 110-137s102 45 110 137" fill="white" opacity=".22"/><text x="180" y="315" text-anchor="middle" fill="white" font-family="Arial" font-weight="900" font-size="62">${initials}</text></svg>`;return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}
 function portraitFallback(img){const id=img.dataset.id,team=img.dataset.team,name=img.dataset.name||'Player',step=Number(img.dataset.step||0);if(step===0&&id){img.dataset.step='1';img.src=`https://assets.nhle.com/mugs/nhl/20242025/${team}/${id}.png`;return}if(step<=1&&id){img.dataset.step='2';img.src=`https://assets.nhle.com/mugs/actionshots/1296x729/${id}.jpg`;return}img.onerror=null;img.src=prospectAvatarData({name,team:team||'DRAFT'});}
-function playerByName(name){return PLAYERS.find(p=>p.name===name)||null}
+function playerByName(name){return (state.roster||[]).find(p=>p.name===name)||(state.collection||[]).find(p=>p.name===name)||PLAYERS.find(p=>p.name===name)||null}
 function eventImageSource(e){const p=playerByName(e.primary);return p?portraitUrl(p):`https://assets.nhle.com/logos/nhl/svg/${TEAMS[e.team]||e.team||'NHL'}_light.svg`}
 function setupCardTilt(){/* delegated pointer handlers below keep dynamic cards interactive */}
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,dx=x-.5,dy=y-.5;c.style.setProperty('--ry',`${dx*13}deg`);c.style.setProperty('--rx',`${-dy*13}deg`);c.style.setProperty('--tx',`${dx*9}px`);c.style.setProperty('--ty',`${dy*9}px`);c.style.setProperty('--mx',`${x*100}%`);c.style.setProperty('--my',`${y*100}%`)});
@@ -610,78 +610,246 @@ function draft(i){if(state.phase!=='offseason'){toast('Draft night has not start
 function draftBest(){if(state.phase!=='offseason'){toast('The draft opens in the offseason.');return}if(state.draftCompleted){toast('Your pick is already complete.');return}if(!state.draft.length)generateDraft(true);const i=state.draft.reduce((best,p,j,a)=>p.ovr+p.potential/4>a[best].ovr+a[best].potential/4?j:best,0);draft(i);}
 function generateScore(home,away){const hp=teamPower(home),ap=teamPower(away);let hg=Math.max(0,Math.round(2.9+(hp-ap)/10+(Math.random()-.5)*4.5)),ag=Math.max(0,Math.round(2.7+(ap-hp)/10+(Math.random()-.5)*4.5));let ot=false;if(hg===ag){ot=true;if(Math.random()<.5)hg++;else ag++;}return {home,away,hg,ag,ot,competition:state.phase==='playoffs'?'playoffs':'regular'};}
 function applyResult(g){const h=state.teams[g.home],a=state.teams[g.away];h.gp++;a.gp++;h.gf+=g.hg;h.ga+=g.ag;a.gf+=g.ag;a.ga+=g.hg;if(g.hg>g.ag){h.wins++;h.pts+=2;if(g.ot){a.otl++;a.pts++;}else a.losses++;}else{a.wins++;a.pts+=2;if(g.ot){h.otl++;h.pts++;}else h.losses++;}if(g.home===state.userTeam||g.away===state.userTeam){state.stats.games++;const userWon=(g.home===state.userTeam&&g.hg>g.ag)||(g.away===state.userTeam&&g.ag>g.hg);if(userWon)state.stats.wins++;state.seasonGames++;state.lastGame=g;}}
+// Full-roster gamecast: use the actual dressed cards, then fill vacant slots with
+// existing club players or explicitly simulated depth players. Never use a card twice.
+function gamecastRoster(team){
+  const ab=TEAMS[team], club=PLAYERS.filter(p=>p.team===ab).sort((a,b)=>b.ovr-a.ovr);
+  const used=new Set(), assigned=new Map(), key=p=>p.id?'id:'+p.id:'name:'+String(p.name).toLowerCase();
+  const accepts=(need,p)=>need==='LW'||need==='RW'?p.pos==='LW'||p.pos==='RW':p.pos===need;
+  const put=(slot,p)=>{assigned.set(slot,{...p,slot});used.add(key(p));};
+  if(team===state.userTeam){
+    // Reserve all explicitly assigned players before filling any empty slots.
+    for(const [slot,need] of LINEUP_SLOTS){
+      const id=state.lineupSlots?.[slot], p=id&&state.collection.find(c=>c._cid===id);
+      if(p&&accepts(need,p)&&!used.has(key(p)))put(slot,p);
+    }
+    // Accommodate old saves without the slot map.
+    if(!assigned.size)for(const [slot,need] of LINEUP_SLOTS){
+      const p=(state.roster||[]).find(x=>accepts(need,x)&&!used.has(key(x)));
+      if(p)put(slot,p);
+    }
+  }
+  const hasCustomLineup=team===state.userTeam&&assigned.size>0;
+  for(const [slot,need] of LINEUP_SLOTS){
+    if(assigned.has(slot))continue;
+    const p=hasCustomLineup?null:club.find(x=>accepts(need,x)&&!used.has(key(x)));
+    if(p)put(slot,p);
+    else put(slot,{name:ab+' Reserve '+slot,team:ab,pos:need,ovr:75+Math.floor(Math.random()*8),reserve:true});
+  }
+  return LINEUP_SLOTS.map(([slot])=>assigned.get(slot));
+}
+
 function buildGameEvents(g){
-  const rand=a=>a[Math.floor(Math.random()*a.length)];
-  const roster=team=>PLAYERS.filter(p=>p.team===TEAMS[team]);
-  const skaters=team=>roster(team).filter(p=>p.pos!=='G');
-  const goalies=team=>roster(team).filter(p=>p.pos==='G');
-  const fallbackSkaters=team=>[{name:TEAMS[team]+' First-Line Forward',pos:'F'},{name:TEAMS[team]+' Second-Line Forward',pos:'F'},{name:TEAMS[team]+' Top Defenseman',pos:'D'},{name:TEAMS[team]+' Checking Forward',pos:'F'}];
-  const names=team=>{const a=skaters(team);return a.length?a:fallbackSkaters(team)};
-  const goalieNames=team=>{const a=goalies(team);return a.length?a:[{name:TEAMS[team]+' Goaltender',pos:'G'}]};
-  const other=(team,p)=>{const pool=names(team).filter(x=>x.name!==p.name);return rand(pool.length?pool:names(team))};
+  const rand=a=>a[Math.floor(Math.random()*a.length)], int=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   const fmt=sec=>sec>=3600?'OT '+String(Math.floor((sec-3600)/60)).padStart(2,'0')+':'+String((sec-3600)%60).padStart(2,'0'):'Minute '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
   const events=[];let seq=0;
-  const add=(sec,type,text,team=null,primary=null,secondary=null)=>events.push({sec,seq:seq++,type,time:fmt(sec),text,team,primary,secondary});
-  const H=names(g.home),A=names(g.away),GH=goalieNames(g.home),GA=goalieNames(g.away);
-  const allSkaters=[{team:g.home,list:H,opp:g.away,opponents:A},{team:g.away,list:A,opp:g.home,opponents:H}];
-  add(1,'faceoff','Opening draw — '+rand(H).name+' and '+rand(A).name+' battle for possession.',g.home,rand(H).name,rand(A).name);
-  // Every listed skater is guaranteed an on-ice action in this gamecast.
-  allSkaters.forEach(side=>{
-    side.list.forEach((p,i)=>{
-      const q=rand(side.opponents),sec=35+Math.floor(Math.random()*3500),r=Math.random(),n=p.name;
-      if(r<.18)add(sec,'shot',n+' gets involved early and sends a shot toward the net.',side.team,n,rand(side.opp===g.home?GH:GA).name);
-      else if(r<.34)add(sec,'hit',n+' finishes a strong, clean check on '+q.name+' along the boards.',side.team,n,q.name);
-      else if(r<.50)add(sec,'pass',n+' makes a crisp breakout pass to '+q.name+'.',side.team,n,q.name);
-      else if(r<.65)add(sec,'block',n+' gets into the shooting lane and blocks '+q.name+'\'s attempt.',side.opp,q.name,n);
-      else if(r<.80)add(sec,'faceoff',n+' wins a key faceoff against '+q.name+'.',side.team,n,q.name);
-      else if(r<.90)add(sec,'turnover',n+' pressures '+q.name+' and creates a turnover.',side.team,n,q.name);
-      else add(sec,'rush',n+' carries the puck through the neutral zone and creates an odd-man rush with '+q.name+'.',side.team,n,q.name);
-    });
-  });
-  // Give every rostered goalie a visible moment; the primary goalie also handles most game action.
-  [[g.home,GH,g.away,A],[g.away,GA,g.home,H]].forEach(([team,list,opp,attackers])=>{
-    list.forEach((goalie,i)=>{
-      const shooter=rand(attackers);
-      add(80+Math.floor(Math.random()*3400),'save',goalie.name+' tracks '+shooter.name+'\'s attempt and makes the stop.',team,goalie.name,shooter.name);
-    });
-  });
-  let homeGoals=g.hg,awayGoals=g.ag;
-  if(g.ot){if(g.hg>g.ag)homeGoals--;else awayGoals--;}
-  [[g.home,homeGoals,g.away,GA],[g.away,awayGoals,g.home,GH]].forEach(([team,count,opp,oppGoalies])=>{
-    for(let i=0;i<count;i++){
-      const scorer=rand(names(team)),support=names(team).filter(p=>p.name!==scorer.name),assist=Math.random()<.82?rand(support).name:null,keeper=rand(oppGoalies).name;
-      const sec=100+Math.floor(Math.random()*3300);
-      add(sec,'goal',team+' goal! '+scorer.name+' finishes the play'+(assist?' after a setup from '+assist:'')+', beating '+keeper+'.',team,scorer.name,assist||keeper);
+  const roster=[gamecastRoster(g.home),gamecastRoster(g.away)], teams=[g.home,g.away], touches=[new Map(),new Map()], scored=[new Map(),new Map()], minors=[[],[]], against=[0,0];
+  const goalies=roster.map(r=>r.filter(p=>p.pos==='G'));
+  const goalieIndex=[Math.random()<.22?1:0,Math.random()<.22?1:0];
+  const skaters=roster.map(r=>r.filter(p=>p.pos!=='G'));
+  // Snapshot the lineup so box scores stay accurate even after a lineup is edited.
+  g.gamecastRoster=roster.map(r=>r.map(p=>({name:p.name,pos:p.pos,slot:p.slot,reserve:!!p.reserve})));
+  const add=(sec,type,text,side,primary=null,secondary=null,extra={})=>{
+    const e={sec,seq:seq++,type,time:fmt(sec),text,team:teams[side],primary:primary?.name||null,secondary:secondary?.name||null,...extra};
+    events.push(e);
+    if(primary)touches[side].set(primary.name,(touches[side].get(primary.name)||0)+1);
+    return e;
+  };
+  const keeper=side=>goalies[side][goalieIndex[side]];
+  const weighted=(list,weight)=>{
+    const weights=list.map(p=>Math.max(.01,weight(p))),sum=weights.reduce((a,b)=>a+b,0);
+    let r=Math.random()*sum;
+    for(let i=0;i<list.length;i++){r-=weights[i];if(r<=0)return list[i];}
+    return list[list.length-1];
+  };
+  const playPick=(side,list)=>weighted(list,p=>(.75+(p.ovr||78)/100)/(1+(touches[side].get(p.name)||0)*.55));
+  const active=(side,shift,sec,ot=false)=>{
+    const line=shift%4+1,pair=shift%3+1;
+    const unit=skaters[side].filter(p=>p.slot.startsWith('L'+line+'-')||p.slot.startsWith('D'+pair+'-'));
+    const serving=minors[side].filter(p=>p.end>sec);
+    const available=unit.filter(p=>!serving.some(m=>m.name===p.name));
+    const need=ot?Math.max(3,3-serving.length):Math.max(3,5-serving.length);
+    return available.slice(0,need);
+  };
+  const goals=[g.hg,g.ag];if(g.ot)goals[g.hg>g.ag?0:1]--;
+  // Assign the existing final score to random shifts without concentrating goals on one line.
+  const goalShifts=goals.map(n=>{
+    const counts=Array(48).fill(0);
+    for(let i=0;i<n;i++){
+      const choices=counts.map((v,j)=>j).filter(j=>!counts[j]);
+      counts[choices.length?rand(choices):int(0,47)]++;
     }
+    return counts;
   });
-  // Additional varied shifts make the play-by-play feel like a full game, not a short highlight reel.
-  const actionCount=58+Math.floor(Math.random()*24);
-  for(let i=0;i<actionCount;i++){
-    const team=Math.random()<.5?g.home:g.away,opp=team===g.home?g.away:g.home,p=rand(names(team)),q=rand(names(opp)),keeper=rand(goalieNames(opp)),r=Math.random(),sec=20+Math.floor(Math.random()*3550);
-    if(r<.13)add(sec,'hit',p.name+' separates '+q.name from the puck with a clean shoulder check.',team,p.name,q.name);
-    else if(r<.27)add(sec,'shot',p.name+' snaps a quick shot on '+keeper.name+'.',team,p.name,keeper.name);
-    else if(r<.39)add(sec,'save',keeper.name+' makes a controlled save on '+p.name+' and covers the rebound.',opp,keeper.name,p.name);
-    else if(r<.49)add(sec,'block',q.name+' sacrifices the lane to block '+p.name+'\'s shot.',opp,q.name,p.name);
-    else if(r<.59)add(sec,'pass',p.name+' threads a pass through traffic to '+rand(names(team)).name+'.',team,p.name,q.name);
-    else if(r<.68)add(sec,'faceoff',p.name+' wins the draw against '+q.name+'.',team,p.name,q.name);
-    else if(r<.77)add(sec,'turnover',p.name+' forces a turnover from '+q.name+' and turns play up ice.',team,p.name,q.name);
-    else if(r<.85)add(sec,'rush',p.name+' drives wide, cuts toward the slot and creates a scoring chance.',team,p.name,q.name);
-    else if(r<.92)add(sec,'penalty','Penalty to '+p.name+': two minutes for a minor infraction.',team,p.name,q.name);
-    else add(sec,'hit',q.name+' finishes a strong defensive check on '+p.name+'.',opp,q.name,p.name);
+  // Spread penalties through the first 43 shifts; all players are available for
+  // the final line rotations, making full-roster participation possible.
+  const penaltyShifts=teams.map(()=>{
+    const s=new Set(),count=int(2,5);while(s.size<count)s.add(int(1,42));
+    return s;
+  });
+  const infractions=['tripping','hooking','holding','slashing','interference','roughing','cross-checking','high-sticking'];
+  const goalDescriptions=['drives a one-timer past','buries the rebound behind','picks the far corner on','redirects the puck past','fires a wrist shot over the shoulder of','finishes a cross-ice feed against'];
+  const markGoal=(sec,side,list,ot=false)=>{
+    const other=1-side,op=keeper(other);
+    // Skill matters, but repeated scoring is progressively less likely. On the
+    // second goal prefer a new scorer when one is on the ice.
+    const fresh=list.filter(p=>!scored[side].has(p.name));
+    const pool=scored[side].size===1&&fresh.length?fresh:list;
+    const scorer=weighted(pool,p=>Math.pow((p.ovr||78)/78,3)*(p.pos==='D'?.58:1)*(.8+Math.min(50,p.g||0)/80)/(1+2.5*(scored[side].get(p.name)||0)));
+    let support=list.filter(p=>p.name!==scorer.name),assists=[];
+    if(support.length&&Math.random()<.91){
+      const a=weighted(support,p=>(.7+Math.min(70,p.a||0)/65)*((p.ovr||78)/78)/(1+.20*(touches[side].get(p.name)||0)));
+      assists.push(a);support=support.filter(p=>p.name!==a.name);
+      if(support.length&&Math.random()<.66)assists.push(playPick(side,support));
+    }
+    if(assists.length===2)add(sec-4,'pass',assists[1].name+' moves the puck to '+assists[0].name+' to open up the attack.',side,assists[1],assists[0]);
+    if(assists.length)add(sec-2,'pass',assists[0].name+' sets up '+scorer.name+' in scoring position.',side,assists[0],scorer);
+    const own=minors[side].filter(m=>m.end>sec),opp=minors[other].filter(m=>m.end>sec);
+    const strength=opp.length>own.length?'PP':own.length>opp.length?'SH':'EV';
+    const label=ot?'OVERTIME WINNER! ':strength==='PP'?'POWER-PLAY GOAL! ':strength==='SH'?'SHORTHANDED GOAL! ':'GOAL! ';
+    const action=assists.length?rand(goalDescriptions):rand(['beats','fires an unassisted wrist shot past','scores on a solo rush against']);
+    add(sec,'goal',label+scorer.name+' '+action+' '+op.name+'.'+(assists.length?' Assists: '+assists.map(p=>p.name).join(', ')+'.':' Unassisted.'),side,scorer,assists[0]||null,{assists:assists.map(p=>p.name),goalie:op.name,strength});
+    scored[side].set(scorer.name,(scored[side].get(scorer.name)||0)+1);against[other]++;
+    // A power-play goal ends the oldest minor on the disadvantaged team.
+    if(strength==='PP'&&opp.length)opp.sort((a,b)=>a.end-b.end)[0].end=sec;
+  };
+  const routine=(sec,side,list,opponents,forced=null)=>{
+    const other=1-side,p=forced||playPick(side,list),q=playPick(other,opponents),mates=list.filter(x=>x.name!==p.name),mate=mates.length?rand(mates):null, r=Math.random();
+    if(r<.23&&mate)add(sec,'pass',p.name+' '+rand(['sends a tape-to-tape pass to','finds an open lane to','cycles the puck down low to','springs a rush with a stretch pass to'])+' '+mate.name+'.',side,p,mate);
+    else if(r<.44)add(sec,'hit',p.name+' '+rand(['finishes a clean check on','pins','separates the puck from'])+' '+q.name+' along the boards.',side,p,q);
+    else if(r<.61)add(sec,'block',p.name+' steps into the lane to block '+q.name+'\'s attempt.',side,p,q);
+    else if(r<.77)add(sec,'turnover',p.name+' strips the puck from '+q.name+' and starts a counterattack.',side,p,q);
+    else if(r<.89&&mate)add(sec,'rush',p.name+' carries through the neutral zone with '+mate.name+' joining the rush.',side,p,mate);
+    else add(sec,'shot',p.name+' '+rand(['fires wide of the net.','rings a shot off the post.','sends a shot just over the crossbar.']),side,p,null);
+  };
+  const possession=(sec,side,list,opponents)=>{
+    const other=1-side,p=playPick(side,list),op=keeper(other),mates=list.filter(x=>x.name!==p.name);
+    if(mates.length&&Math.random()<.34){
+      const pass=playPick(side,mates);
+      add(sec-3,'pass',pass.name+' feeds '+p.name+' for a quick scoring chance.',side,pass,p);
+    }
+    if(Math.random()<.69){
+      add(sec,'save',op.name+' '+rand(['gloves the shot from','turns away a dangerous chance from','kicks aside a low attempt by','makes a pad save against','covers the rebound after a shot by'])+' '+p.name+'.',other,op,p);
+      // Shot involvement also reduces over-selection of the same skater.
+      touches[side].set(p.name,(touches[side].get(p.name)||0)+1);
+    }else routine(sec,side,list,opponents,p);
+  };
+  const faceoff=(sec,shift)=>{
+    const centers=teams.map((_,i)=>active(i,shift,sec).find(p=>p.pos==='C')||active(i,shift,sec)[0]);
+    const side=Math.random()<.5?0:1;
+    add(sec,'faceoff',centers[side].name+' wins the draw against '+centers[1-side].name+'.',side,centers[side],centers[1-side]);
+  };
+  for(let shift=0;shift<48;shift++){
+    const base=shift*75;
+    // Backup goalies start some games, and can come in at intermission after a rough period.
+    if(shift===16||shift===32)for(let i=0;i<2;i++){
+      if(against[i]>=3&&goalieIndex[i]===0&&Math.random()<.42){
+        goalieIndex[i]=1;
+        add(base+1,'line change',keeper(i).name+' takes over in goal for '+teams[i]+'.',i,keeper(i));
+      }
+    }
+    if(shift===0||shift===16||shift===32||shift%9===0)faceoff(base+2,shift);
+    for(let side=0;side<2;side++){
+      const sec=base+5+side*3,other=1-side;
+      if(!penaltyShifts[side].has(shift))continue;
+      const list=active(side,shift,sec),p=weighted(list,x=>(x.pos==='D'?1.2:1)/(1+(touches[side].get(x.name)||0)*.18));
+      const q=playPick(other,active(other,shift,sec));
+      minors[side].push({name:p.name,end:sec+120});
+      add(sec,'penalty','Penalty to '+p.name+': 2 minutes for '+rand(infractions)+' against '+q.name+'.',side,p,q,{penaltyMinutes:2});
+    }
+    for(let side=0;side<2;side++){
+      const sec=base+19+side*12,other=1-side,list=active(side,shift,sec),opp=active(other,shift,sec);
+      // Every dressed skater gets ice time; prefer players yet to appear and make
+      // certain the final rotations give any remaining quiet skater a named play.
+      const unused=list.filter(p=>!touches[side].has(p.name));
+      if(unused.length&&(shift>=44||Math.random()<.72)){
+        const actors=shift>=44?unused:[rand(unused)];
+        actors.forEach((p,i)=>routine(sec+i,side,list,opp,p));
+      }
+      if(goalShifts[side][shift]===0)possession(sec+6,side,list,opp);
+      else if(Math.random()<.48)routine(sec+6,side,list,opp);
+    }
+    for(let side=0;side<2;side++){
+      const count=goalShifts[side][shift];
+      for(let j=0;j<count;j++){
+        const sec=base+50+side*10+Math.min(8,j*2);
+        markGoal(sec,side,active(side,shift,sec));
+      }
+    }
   }
   if(g.ot){
-    const sec=3610+Math.floor(Math.random()*250),winner=g.hg>g.ag?g.home:g.away,loser=winner===g.home?g.away:g.home,scorer=rand(names(winner)),keeper=rand(goalieNames(loser));
-    add(sec,'goal','OVERTIME WINNER! '+scorer.name+' scores for '+winner+' to end it past '+keeper.name+'.',winner,scorer.name,keeper.name);
+    const side=g.hg>g.ag?0:1,sec=3610+int(0,250),shift=48+int(0,3);
+    markGoal(sec,side,active(side,shift,sec,true),true);
   }
   events.sort((a,b)=>a.sec-b.sec||a.seq-b.seq);
   events.push({sec:9999,seq:seq++,type:'final',time:'FINAL',text:'Final: '+g.home+' '+g.hg+', '+g.away+' '+g.ag+(g.ot?' (OT)':''),team:g.hg>g.ag?g.home:g.away,primary:null,secondary:null});
   return events;
 }
-function showGamecast(g){if(!g.events)g.events=buildGameEvents(g);show('match');liveGameToken++;liveGame=g;liveGameIndex=0;liveGamePaused=false;liveGameSpeed=1;liveScore={home:0,away:0};renderLiveScoreboard(null);const shotsH=Math.max(g.hg+18,25+Math.floor(Math.random()*18)),shotsA=Math.max(g.ag+18,25+Math.floor(Math.random()*18)),hitsH=14+Math.floor(Math.random()*22),hitsA=14+Math.floor(Math.random()*22),ppH=Math.floor(Math.random()*4),ppA=Math.floor(Math.random()*4);document.getElementById('gameStats').innerHTML=`<div class="seriesRow"><span>Projected Shots</span><b>${shotsH} — ${shotsA}</b></div><div class="seriesRow"><span>Projected Hits</span><b>${hitsH} — ${hitsA}</b></div><div class="seriesRow"><span>Power Plays</span><b>${Math.min(ppH,g.hg)}/4 — ${Math.min(ppA,g.ag)}/4</b></div><div class="seriesRow"><span>Faceoff %</span><b>${45+Math.floor(Math.random()*12)}% — ${45+Math.floor(Math.random()*12)}%</b></div><div class="notice" style="margin-top:10px">Events arrive one at a time. The delay is recalculated after every event from the hockey-clock gap plus a fresh random variation, so the feed never runs at one fixed interval.</div>`;renderAroundLeague();document.getElementById('eventLog').innerHTML='';document.getElementById('pauseGameBtn').textContent='Pause';document.getElementById('liveState').textContent='LIVE';renderCurrentEvent(null);runNextLiveEvent(liveGameToken);}
-let liveGameToken=0,liveGame=null,liveGameIndex=0,liveGamePaused=false,liveGameSpeed=1,liveScore={home:0,away:0};
+function initGamecastStats(g){
+  const empty=()=>({shots:0,hits:0,faceoffs:0,penalties:0,pim:0,pp:0,players:new Map()});
+  liveBox=[empty(),empty()];
+  (g.gamecastRoster||[]).forEach((roster,i)=>roster.forEach(p=>gamecastStatPlayer(i,p.name,p)));
+  const stats=document.getElementById('gameStats');
+  stats.innerHTML='<div id="liveTeamTotals"></div><div class="notice" style="margin-top:10px">Game stats update with each play. The roster box score below includes every dressed player.</div>';
+  const box=document.getElementById('gamecastBoxScore');
+  box.innerHTML='<div class="section-title"><div><div class="small">LIVE PLAYER STATS</div><h3>Roster Box Score</h3></div></div><p class="sub">G = goals, A = assists, SOG = shots on goal, PIM = penalty minutes, Plays = event involvements. Simulated reserves fill missing lineup slots.</p>'+[g.home,g.away].map((team,i)=>`<details ${team===state.userTeam||(!state.userTeam&&i===0)?'open':''} style="margin-top:9px"><summary style="cursor:pointer;font-weight:900;padding:10px 0">${gamecastEscape(team)}</summary><div style="overflow-x:auto"><table class="table" style="min-width:490px"><thead><tr><th>Slot</th><th>Skater</th><th>G</th><th>A</th><th>SOG</th><th>PIM</th><th>Plays</th></tr></thead><tbody id="gamecastSkaters${i}"></tbody></table></div><div id="gamecastGoalies${i}"></div></details>`).join('');
+  renderGamecastStats();
+}
+function gamecastEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function gamecastStatPlayer(side,name,info={}){
+  if(!name)return null;
+  const map=liveBox[side].players;
+  if(!map.has(name))map.set(name,{name,pos:info.pos||'',slot:info.slot||'',reserve:!!info.reserve,g:0,a:0,shots:0,pim:0,plays:0,saves:0,ga:0});
+  const p=map.get(name);if(info.pos&&!p.pos)p.pos=info.pos;
+  return p;
+}
+function tallyGamecastEvent(e){
+  if(!liveBox||!e.team||e.type==='final')return;
+  const side=e.team===liveGame.home?0:1,other=1-side,t=liveBox[side],op=liveBox[other];
+  const primary=gamecastStatPlayer(side,e.primary,e.type==='save'?{pos:'G'}:{}),seen=new Set();
+  const involve=(team,name,info={})=>{if(!name)return null;const p=gamecastStatPlayer(team,name,info),key=team+':'+name;if(!seen.has(key)){seen.add(key);p.plays++;}return p;};
+  if(primary)involve(side,e.primary);
+  if(e.type==='goal'){
+    t.shots++;if(primary){primary.g++;primary.shots++;}
+    if(e.strength==='PP')t.pp++;
+    (e.assists||[]).forEach(name=>{const p=involve(side,name);if(p)p.a++;});
+    const goalie=involve(other,e.goalie,{pos:'G'});if(goalie)goalie.ga++;
+  }else if(e.type==='save'){
+    op.shots++;if(primary)primary.saves++;
+    const shooter=involve(other,e.secondary);if(shooter)shooter.shots++;
+  }else if(e.type==='penalty'){
+    t.penalties++;t.pim+=e.penaltyMinutes||2;if(primary)primary.pim+=e.penaltyMinutes||2;
+    involve(other,e.secondary);
+  }else if(e.type==='faceoff'){
+    t.faceoffs++;involve(other,e.secondary);
+  }else if(e.type==='hit'){
+    t.hits++;involve(other,e.secondary);
+  }else if(e.type==='pass'||e.type==='rush')involve(side,e.secondary);
+  else if(e.type==='block'||e.type==='turnover')involve(other,e.secondary);
+}
+function renderGamecastStats(){
+  if(!liveBox)return;
+  const [h,a]=liveBox,el=document.getElementById('liveTeamTotals'),draws=h.faceoffs+a.faceoffs;
+  if(el)el.innerHTML=[['Shots on goal',h.shots,a.shots],['Hits',h.hits,a.hits],['Power-play goals',h.pp,a.pp],['Penalty minutes',h.pim,a.pim],['Faceoff %',draws?Math.round(h.faceoffs/draws*100)+'%':'—',draws?100-Math.round(h.faceoffs/draws*100)+'%':'—']].map(([name,l,r])=>`<div class="seriesRow"><span>${name}</span><b>${l} — ${r}</b></div>`).join('');
+  liveBox.forEach((team,i)=>{
+    const rows=[...team.players.values()],skaters=rows.filter(p=>p.pos!=='G'),goalies=rows.filter(p=>p.pos==='G'),table=document.getElementById('gamecastSkaters'+i),g=document.getElementById('gamecastGoalies'+i);
+    if(table)table.innerHTML=skaters.map(p=>`<tr><td>${gamecastEscape(p.slot)}</td><td>${gamecastEscape(p.name)}${p.reserve?' <span class="small">(sim)</span>':''}</td><td><b>${p.g}</b></td><td>${p.a}</td><td>${p.shots}</td><td>${p.pim}</td><td>${p.plays}</td></tr>`).join('');
+    if(g)g.innerHTML=goalies.map(p=>`<div class="seriesRow"><span>${gamecastEscape(p.slot)} • ${gamecastEscape(p.name)}${p.reserve?' (sim)':''}</span><b>${p.saves} SV · ${p.ga} GA</b></div>`).join('');
+  });
+}
+function showGamecast(g){
+  if(!g.events||!g.gamecastRoster)g.events=buildGameEvents(g);
+  show('match');liveGameToken++;liveGame=g;liveGameIndex=0;liveGamePaused=false;liveGameSpeed=1;liveScore={home:0,away:0};
+  renderLiveScoreboard(null);initGamecastStats(g);renderAroundLeague();
+  document.getElementById('eventLog').innerHTML='';
+  const pause=document.getElementById('pauseGameBtn');pause.textContent='Pause';pause.disabled=false;
+  const status=document.getElementById('liveState');status.textContent='LIVE';status.classList.add('livePulse');
+  renderCurrentEvent(null);runNextLiveEvent(liveGameToken);
+}
+let liveBox=null,liveGameToken=0,liveGame=null,liveGameIndex=0,liveGamePaused=false,liveGameSpeed=1,liveScore={home:0,away:0};
 function renderLiveScoreboard(e){if(!liveGame)return;const final=e?.type==='final',clock=final?(liveGame.ot?'FINAL • OT':'FINAL'):(e?.time||'00:00'),comp=liveGame.competition==='playoffs'?'PLAYOFFS':liveGame.competition==='exhibition'?'EXHIBITION':`GAME DAY ${state.seasonDay}`;document.getElementById('scoreboard').innerHTML=`<div class="clock">${clock} • ${comp}</div><div class="scoreline"><div class="teamScore">${TEAMS[liveGame.home]}<div class="sub">${liveGame.home}</div></div><div class="scoreNum">${final?liveGame.hg:liveScore.home} — ${final?liveGame.ag:liveScore.away}</div><div class="teamScore">${TEAMS[liveGame.away]}<div class="sub">${liveGame.away}</div></div></div>`;}
 function renderCurrentEvent(e){const box=document.getElementById('currentEventVisual');if(!box)return;if(!e){box.className='eventVisual';box.innerHTML=`<div class="eventPortrait"><img class="logoFallback" alt="NHL" src="https://assets.nhle.com/logos/nhl/svg/NHL_light.svg"></div><div class="eventVisualText"><div class="eventHeroType">Gamecast ready</div><b>Waiting for puck drop…</b></div>`;return}const src=eventImageSource(e),p=playerByName(e.primary),fallback=!p;box.className=`eventVisual ${e.type}`;box.innerHTML=`<div class="eventPortrait"><img class="${fallback?'logoFallback':''}" src="${src}" alt="${e.primary||e.team||'Game event'}" ${p?`data-id="${p.id}" data-team="${p.team}" data-name="${p.name}" data-step="0" onerror="portraitFallback(this)"`:''}></div><div class="eventVisualText"><div class="eventHeroType">${e.type==='final'?'Final horn':e.type} • ${e.time}</div><b>${e.primary||e.team||'League Gamecast'}</b><div class="sub" style="margin-top:5px">${e.text}</div></div>`;}
-function processLiveEvent(e){if(e.type==='goal'){if(e.team===liveGame.home)liveScore.home++;if(e.team===liveGame.away)liveScore.away++;}renderLiveScoreboard(e);renderCurrentEvent(e);const log=document.getElementById('eventLog');log.insertAdjacentHTML('beforeend',`<div class="event newest ${e.type}"><b>${e.time}</b><span>${e.text}</span></div>`);log.scrollTop=log.scrollHeight;}
+function processLiveEvent(e){tallyGamecastEvent(e);renderGamecastStats();if(e.type==='goal'){if(e.team===liveGame.home)liveScore.home++;if(e.team===liveGame.away)liveScore.away++;}renderLiveScoreboard(e);renderCurrentEvent(e);const log=document.getElementById('eventLog');log.insertAdjacentHTML('beforeend',`<div class="event newest ${e.type}"><b>${e.time}</b><span>${e.text}</span></div>`);log.scrollTop=log.scrollHeight;}
 function runNextLiveEvent(token){if(token!==liveGameToken||!liveGame||liveGamePaused)return;if(liveGameIndex>=liveGame.events.length)return;const e=liveGame.events[liveGameIndex++];processLiveEvent(e);if(e.type==='final'){document.getElementById('liveState').classList.remove('livePulse');document.getElementById('liveState').textContent='FINAL';document.getElementById('pauseGameBtn').disabled=true;return}const next=liveGame.events[liveGameIndex],gap=Math.max(1,(next?.sec||e.sec+15)-e.sec);setTimeout(()=>runNextLiveEvent(token),Math.max(260,Math.min(2500,(430+Math.sqrt(gap)*74+Math.random()*920)/liveGameSpeed)));}
 function toggleLivePause(){if(!liveGame)return;liveGamePaused=!liveGamePaused;document.getElementById('pauseGameBtn').textContent=liveGamePaused?'Resume':'Pause';document.getElementById('liveState').textContent=liveGamePaused?'PAUSED':'LIVE';document.getElementById('liveState').classList.toggle('livePulse',!liveGamePaused);if(!liveGamePaused){liveGameToken++;runNextLiveEvent(liveGameToken)}}
 function setGameSpeed(n){liveGameSpeed=n;toast(`Gamecast speed set to ${n}×.`)}
@@ -781,7 +949,19 @@ function ensureCollectionIds(){state.collection.forEach(p=>{if(!p._cid)p._cid=ui
 ensureCollectionIds();
 function playerByCid(cid){ensureCollectionIds();return state.collection.find(p=>p._cid===cid)||null}
 function slotAccepts(slotId,p){const slot=LINEUP_SLOTS.find(x=>x[0]===slotId);if(!slot||!p)return false;const need=slot[1];if(need==='D')return p.pos==='D';if(need==='G')return p.pos==='G';if(need==='C')return p.pos==='C';if(need==='LW')return p.pos==='LW'||p.pos==='RW';if(need==='RW')return p.pos==='RW'||p.pos==='LW';return false}
-function ensureLineupDepth(){ensureCollectionIds();const addUntil=(test,count)=>{let have=state.collection.filter(test).length;const pool=PLAYERS.filter(test);while(have<count&&pool.length){const base=pool[Math.floor(Math.random()*pool.length)];state.collection.push({...base,_cid:uid()});have++;}};addUntil(p=>p.pos==='C',4);addUntil(p=>p.pos==='LW'||p.pos==='RW',8);addUntil(p=>p.pos==='D',6);addUntil(p=>p.pos==='G',2);ensureCollectionIds();}
+function ensureLineupDepth(){
+  ensureCollectionIds();
+  const identity=p=>p.id?'id:'+p.id:'name:'+String(p.name).toLowerCase();
+  const addUntil=(test,count)=>{
+    const owned=new Set(state.collection.filter(test).map(identity));
+    const pool=PLAYERS.filter(p=>test(p)&&!owned.has(identity(p)));
+    while(owned.size<count&&pool.length){
+      const base=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      state.collection.push({...base,_cid:uid()});owned.add(identity(base));
+    }
+  };
+  addUntil(p=>p.pos==='C',4);addUntil(p=>p.pos==='LW'||p.pos==='RW',8);addUntil(p=>p.pos==='D',6);addUntil(p=>p.pos==='G',2);
+}
 function syncRosterFromLineup(){const roster=[];LINEUP_SLOTS.forEach(([id])=>{const p=playerByCid(state.lineupSlots[id]);if(p)roster.push(p)});state.roster=roster;}
 function migrateLegacyRoster(){if(Object.keys(state.lineupSlots).some(k=>state.lineupSlots[k])){syncRosterFromLineup();return}const used=new Set();(state.roster||[]).forEach(p=>{const match=state.collection.find(x=>!used.has(x._cid)&&x.name===p.name&&x.pos===p.pos);if(!match)return;const target=LINEUP_SLOTS.find(([id])=>!state.lineupSlots[id]&&slotAccepts(id,match));if(target){state.lineupSlots[target[0]]=match._cid;used.add(match._cid)}});syncRosterFromLineup();}
 migrateLegacyRoster();
@@ -837,11 +1017,11 @@ function renderLineGroup(label,group,ids,cls=''){return `<div class="lineSection
 renderTeam=function(){ensureCollectionIds();const sel=document.getElementById('teamSelect');sel.innerHTML=Object.keys(TEAMS).map(n=>`<option ${n===state.userTeam?'selected':''}>${n}</option>`).join('');document.getElementById('teamChem').textContent=`${getChem()} chemistry`;const used=new Set(Object.values(state.lineupSlots).filter(Boolean));const pool=[...state.collection].sort((a,b)=>b.ovr-a.ovr);document.getElementById('roster').innerHTML=state.userTeam?`<div class="lineupIntro"><div><h3>${state.userTeam} Lineup Board</h3><div class="sub">Drag cards into the rink. Wingers can switch sides; centers, defensemen, and goalies use their natural slot groups.</div></div><div class="pill">${state.roster.length}/20 dressed</div></div><div class="lineupBoard">${renderLineGroup('FORWARD LINE 1','Line 1',['L1-LW','L1-C','L1-RW'])}${renderLineGroup('FORWARD LINE 2','Line 2',['L2-LW','L2-C','L2-RW'])}${renderLineGroup('FORWARD LINE 3','Line 3',['L3-LW','L3-C','L3-RW'])}${renderLineGroup('FORWARD LINE 4','Line 4',['L4-LW','L4-C','L4-RW'])}${renderLineGroup('DEFENSE PAIR 1','Pair 1',['D1-LD','D1-RD'],'defenseRow')}${renderLineGroup('DEFENSE PAIR 2','Pair 2',['D2-LD','D2-RD'],'defenseRow')}${renderLineGroup('DEFENSE PAIR 3','Pair 3',['D3-LD','D3-RD'],'defenseRow')}${renderLineGroup('GOALTENDERS','Goalies',['G1','G2'],'goalieRow')}</div><div class="benchPool"><div class="section-title"><div><div class="small">CARD CLUB</div><h3>Available Players</h3></div><div class="small">Drag or tap a card, then tap a slot</div></div><div class="benchCards">${pool.map(p=>`<div class="benchCard ${used.has(p._cid)?'used':''}" draggable="true" ondragstart="lineupDragStart(event,'${p._cid}','collection')" onclick="lineupTap('${p._cid}','collection')"><img src="${portraitUrl(p)}" data-id="${p.id||''}" data-team="${p.team}" data-name="${p.name.replaceAll("'","&#39;")}" data-step="0" onerror="portraitFallback(this)"><div><b>${p.name}</b><small>${p.pos} • ${p.team}</small></div><strong>${p.ovr}</strong></div>`).join('')}</div></div>`:'<div class="notice">Choose a franchise to begin.</div>';};
 function lineupDragStart(e,cid,source){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',JSON.stringify({cid,source}))}
 function lineupDragOver(e){e.preventDefault();e.currentTarget.classList.add('dragOver');e.dataTransfer.dropEffect='move'}
-function assignToSlot(cid,source,target){const p=playerByCid(cid);if(!p||!slotAccepts(target,p)){toast(`That player cannot play ${LINEUP_SLOTS.find(x=>x[0]===target)?.[1]||'this'} slot.`);return false}const oldSource=Object.keys(state.lineupSlots).find(k=>state.lineupSlots[k]===cid);const targetCid=state.lineupSlots[target];if(oldSource===target)return true;if(targetCid&&oldSource){const targetP=playerByCid(targetCid);if(targetP&&slotAccepts(oldSource,targetP))state.lineupSlots[oldSource]=targetCid;else delete state.lineupSlots[oldSource];}else if(oldSource)delete state.lineupSlots[oldSource];state.lineupSlots[target]=cid;syncRosterFromLineup();save();renderTeam();return true}
+function assignToSlot(cid,source,target){const p=playerByCid(cid);if(!p||!slotAccepts(target,p)){toast(`That player cannot play ${LINEUP_SLOTS.find(x=>x[0]===target)?.[1]||'this'} slot.`);return false}const oldSource=Object.keys(state.lineupSlots).find(k=>state.lineupSlots[k]===cid);const targetCid=state.lineupSlots[target];const duplicate=Object.entries(state.lineupSlots).some(([slot,otherCid])=>slot!==target&&otherCid!==cid&&playerIdentityV6(playerByCid(otherCid))===playerIdentityV6(p));if(duplicate){toast('That player is already dressed in another lineup slot.');return false;}if(oldSource===target)return true;if(targetCid&&oldSource){const targetP=playerByCid(targetCid);if(targetP&&slotAccepts(oldSource,targetP))state.lineupSlots[oldSource]=targetCid;else delete state.lineupSlots[oldSource];}else if(oldSource)delete state.lineupSlots[oldSource];state.lineupSlots[target]=cid;syncRosterFromLineup();save();renderTeam();return true}
 function lineupDrop(e,target){e.preventDefault();e.currentTarget.classList.remove('dragOver');try{const d=JSON.parse(e.dataTransfer.getData('text/plain'));assignToSlot(d.cid,d.source,target)}catch(err){toast('Could not place that card.')}}
 function lineupTap(cid,source){lineupTapSelection={cid,source};toast(`${playerByCid(cid)?.name||'Player'} selected — tap a lineup slot.`)}
 function lineupSlotTap(target){if(!lineupTapSelection)return;assignToSlot(lineupTapSelection.cid,lineupTapSelection.source,target);lineupTapSelection=null}
-autoLineup=function(){if(!state.userTeam){toast('Choose a team first.');return}ensureCollectionIds();if(state.collection.length<20){const need=20-state.collection.length;state.collection.push(...pickCards(need,true));ensureCollectionIds();}ensureLineupDepth();state.lineupSlots={};const order=[...state.collection].sort((a,b)=>{const am=a.team===TEAMS[state.userTeam]?1:0,bm=b.team===TEAMS[state.userTeam]?1:0;return bm-am||b.ovr-a.ovr});for(const [id] of LINEUP_SLOTS){const idx=order.findIndex(p=>slotAccepts(id,p)&&!Object.values(state.lineupSlots).includes(p._cid));if(idx>=0)state.lineupSlots[id]=order[idx]._cid;}syncRosterFromLineup();save();renderTeam();toast(`Best ${state.roster.length}-player lineup built.`)};
+autoLineup=function(){if(!state.userTeam){toast('Choose a team first.');return}ensureCollectionIds();if(state.collection.length<20){const need=20-state.collection.length;state.collection.push(...pickCards(need,true));ensureCollectionIds();}ensureLineupDepth();state.lineupSlots={};const order=[...state.collection].sort((a,b)=>{const am=a.team===TEAMS[state.userTeam]?1:0,bm=b.team===TEAMS[state.userTeam]?1:0;return bm-am||b.ovr-a.ovr});for(const [id] of LINEUP_SLOTS){const idx=order.findIndex(p=>slotAccepts(id,p)&&!Object.values(state.lineupSlots).some(cid=>playerIdentityV6(playerByCid(cid))===playerIdentityV6(p)));if(idx>=0)state.lineupSlots[id]=order[idx]._cid;}syncRosterFromLineup();save();renderTeam();toast(`Best ${state.roster.length}-player lineup built.`)};
 
 // ---------- Be A Pro Career ----------
 function bapAvatar(){const b=state.bap;return prospectAvatarData({name:b.name||'Your Pro',team:b.team?TEAMS[b.team]:'DRAFT'})}
