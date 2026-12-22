@@ -1,0 +1,169 @@
+/* BMB PACK THEATRE — a full-screen, responsive reveal with no video dependency. */
+body.packTheatreOpen{overflow:hidden}
+#packModal.cinemaModal{--cineAccent:#a18bff;z-index:410;background:#03050c;padding:0!important;backdrop-filter:none;align-items:center!important;justify-content:center;overflow:hidden}
+#packModal.cinemaModal.show{display:flex;animation:cineAppear .24s ease-out}
+#packModal .cinemaShell{width:100%!important;max-width:none!important;height:100vh;height:100dvh;max-height:none!important;background:radial-gradient(ellipse at 50% 25%,#19182b,#050710 68%);border:0;border-radius:0!important;padding:0!important;box-shadow:none;overflow:hidden;display:flex;flex-direction:column;animation:none;position:relative;color:#f6f8ff}
+.cineTop{height:78px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(15px,4.5vw,65px);border-bottom:1px solid #d0e0ff25;background:linear-gradient(90deg,#101325,#080b14);z-index:15}
+.cineTopBrand,.cineTopActions{display:flex;align-items:center;gap:12px}
+.cineBrandMark{display:grid;place-items:center;width:48px;height:48px;flex:none;font:bold italic 18px var(--display,Arial);letter-spacing:-1px;border:1px solid #a7e6ff9a;color:#e6faff;background:linear-gradient(140deg,#5c348a,#13182d 62%,#1b6c74);border-radius:9px;box-shadow:inset 0 0 12px #afddff24}
+.cineTopBrand small,.cineResultsHeading small{font-size:10px;letter-spacing:.2em;font-weight:900;color:#9aadc6;display:block}
+.cineTopBrand h2{font-size:clamp(16px,2.1vw,25px);margin:1px 0;font-weight:900;line-height:1.08;letter-spacing:-.04em}
+.cineCounter{font-size:12px;font-variant-numeric:tabular-nums;color:#c5cde4;white-space:nowrap}
+#packModal .cineSkip{white-space:nowrap;background:#171b2e;color:#ecf0fc;border:1px solid #8297c64f;border-radius:999px;padding:10px 17px;box-shadow:none;font-size:12px;min-height:40px}
+.cinemaStage{--cineA:#aee4ff;--cineB:#7a5dff;flex:1 1 0;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 56%,color-mix(in srgb,var(--cineB) 16%,#050710),#050710 65%);perspective:1000px}
+.cineArena{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.cineTunnel{position:absolute;inset:-12% -12% 0;background:repeating-linear-gradient(90deg,transparent 0 11.8%,#b3d5ff13 12%,transparent 12.2% 25%);mask-image:radial-gradient(ellipse,#000,transparent 78%);transform:perspective(800px) rotateX(-18deg);opacity:.75}
+.cineRink{position:absolute;width:120%;height:39%;bottom:-11%;left:-10%;border-radius:50%;background:radial-gradient(ellipse, color-mix(in srgb,var(--cineA) 30%,#1c355d) 0%,#233555 26%,#0d1628 52%,transparent 74%);transform:perspective(400px) rotateX(39deg);box-shadow:0 -10px 80px color-mix(in srgb,var(--cineB) 15%,transparent);border-top:1px solid #cceeff27}
+.cineRink:after{content:"";position:absolute;inset:15% 10%;border-radius:50%;border:2px solid color-mix(in srgb,var(--cineA) 26%,transparent);box-shadow:0 0 60px color-mix(in srgb,var(--cineA) 18%,transparent) inset}
+.cineTrack{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#a9d9ff24 50%,transparent 50.2%),repeating-linear-gradient(90deg,transparent 0 19.8%,#c8e1ff0b 20%,transparent 20.3% 25%);mask-image:linear-gradient(transparent 57%,#000 100%);transform:perspective(430px) rotateX(25deg)}
+.cineBeam{position:absolute;top:-8%;width:34%;height:88%;transform-origin:50% 0;background:linear-gradient(180deg,color-mix(in srgb,var(--cineA) 38%,transparent),color-mix(in srgb,var(--cineA) 7%,transparent) 70%,transparent);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(10px);mix-blend-mode:screen;opacity:.72}
+.beamLeft{left:5%;transform:rotate(-26deg);animation:cineLightL 4.8s ease-in-out infinite alternate}
+.beamRight{right:5%;transform:rotate(26deg);animation:cineLightR 4.8s ease-in-out infinite alternate}
+.beamRear{left:33%;opacity:.3;transform:scaleX(.8);background:linear-gradient(var(--cineB),transparent 90%)}
+.cineHalo{position:absolute;left:50%;top:51%;width:min(65vw,62vh,710px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid color-mix(in srgb,var(--cineA) 34%,transparent);box-shadow:0 0 42px color-mix(in srgb,var(--cineA) 12%,transparent) inset,0 0 34px color-mix(in srgb,var(--cineB) 16%,transparent);opacity:.72}
+.halo1{transform:rotateX(0) scale(.83)}.halo2{transform:rotateX(15deg) scale(1.07);border-style:dashed;opacity:.4}.halo3{transform:scale(1.36);opacity:.18}
+.cineParticles{position:absolute;inset:0;pointer-events:none}
+.cineParticle{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);background:var(--cineA);box-shadow:0 0 12px var(--cineA);border-radius:1px;opacity:0;animation:cineParticleDrift 2.6s var(--delay) ease-out infinite}
+.cineVignette{position:absolute;inset:0;box-shadow:inset 0 0 140px 20px #02040ab5}
+.cineIntroCopy{position:absolute;top:7%;text-align:center;z-index:2}
+.cineIntroCopy small,.cineOpeningLabel,.cineTierBanner,.cinePerfectBanner{font-size:11px;font-weight:900;letter-spacing:.27em;color:#d7e9ff}
+.cineIntroCopy h3{font:900 clamp(24px,4vw,49px)/1 var(--display,Arial);letter-spacing:-.055em;text-transform:uppercase;margin:8px 0;color:#f4f8ff;text-shadow:0 0 27px color-mix(in srgb,var(--cineA) 48%,transparent)}
+.cineOpeningLabel{position:absolute;bottom:7%;color:var(--cineA);letter-spacing:.22em}
+.cineFoilWrap{position:relative;width:clamp(138px,min(24vw,33vh),235px);aspect-ratio:.704;margin-top:16px;animation:cinePackArrival .8s cubic-bezier(.13,.82,.21,1) both;filter:drop-shadow(0 24px 23px #0009) drop-shadow(0 0 29px color-mix(in srgb,var(--cineA) 40%,transparent))}
+.cineFoilHalf{position:absolute;inset:0;will-change:transform}
+.cineFoilLeft{clip-path:polygon(0 0,50% 0,47% 18%,52% 37%,46% 55%,52% 72%,48% 90%,50% 100%,0 100%)}
+.cineFoilRight{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%,48% 90%,52% 72%,46% 55%,52% 37%,47% 18%)}
+.cineFoilFace{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;border:2px solid var(--cineA);border-radius:13px;background:repeating-linear-gradient(135deg,#fff0 0 20px,#fff1 21px 22px,#fff0 23px 44px),linear-gradient(145deg,var(--cineA),#253154 26%,#0b1023 63%,var(--cineB) 100%);box-shadow:inset 0 0 22px #b4eaff4d}
+.cineFoilFace:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fff6 45%,transparent 55%);background-size:230% 100%;animation:cineFoilShine 1.6s ease-in-out infinite;border-radius:inherit}
+.cineFoilTop,.cineFoilBottom{position:absolute;left:4%;right:4%;font-size:9px;font-weight:900;letter-spacing:.18em;padding:9px 0;border-top:1px solid #fff9;border-bottom:1px solid #fff9;background:#050a1766}
+.cineFoilTop{top:5%}.cineFoilBottom{bottom:5%;font-size:8px}
+.cineFoilEmblem{display:flex;align-items:center;justify-content:center;gap:5px}
+.cineFoilEmblem b{font:italic 900 clamp(28px,4vw,54px)/1 var(--display,Arial);letter-spacing:-3px;text-shadow:0 4px 1px #050a1f,0 0 21px var(--cineA)}
+.cineFoilEmblem span{width:22px;height:9px;background:var(--cineA);transform:skewX(-24deg);box-shadow:0 0 10px var(--cineA)}
+.cineFoilFace>strong{font:900 clamp(16px,2.9vw,34px)/1 var(--display,Arial);letter-spacing:.05em;text-shadow:0 0 18px var(--cineA)}
+.cineFoilFace>small{font:900 8px Arial,sans-serif;letter-spacing:.15em;color:#ddeaff}
+.cineTearLine{position:absolute;left:50%;width:2px;top:2%;bottom:2%;background:var(--cineA);box-shadow:0 0 16px 4px var(--cineA);opacity:0}
+.cineTearing .cineFoilLeft{animation:cineRipLeft .8s cubic-bezier(.2,.8,.3,1) both}
+.cineTearing .cineFoilRight{animation:cineRipRight .8s cubic-bezier(.2,.8,.3,1) both}
+.cineTearing .cineTearLine{animation:cineSeam .7s ease-out both}
+.cineTearing .halo1,.cineTearing .halo2{animation:cineShock .75s ease-out both}
+.cineTearing .cineIntroCopy,.cineTearing .cineOpeningLabel{animation:cineFadeAway .5s both}
+.cineProgress{display:flex;align-items:center;justify-content:center;flex:0 0 auto;gap:10px;padding:14px 12px max(16px,env(safe-area-inset-bottom));background:#080b15;border-top:1px solid #879cda25;z-index:5}
+.cinePip{display:grid;place-items:center;width:30px;height:30px;font:800 12px Arial,sans-serif;border:1px solid #73809d55;border-radius:9px;background:#171b2a;color:#8e99b5;transition:.2s}
+.cinePip.is-current{border-color:var(--cineAccent);color:white;box-shadow:0 0 13px color-mix(in srgb,var(--cineAccent) 50%,transparent);background:color-mix(in srgb,var(--cineAccent) 18%,#1c1529)}
+.cinePip.is-complete{color:#b9ffe3;background:#194538;border-color:#76e6b66a}.cinePip.is-perfect{color:#ffedab;border-color:#ffdf7e;background:#5b461d}
+.cineTierBanner,.cinePerfectBanner{position:absolute;top:6%;z-index:2;max-width:95%;text-align:center;color:var(--cineA);animation:cineTextIn .6s ease-out both}
+.cinePresentation{position:relative;z-index:2;display:grid;grid-template-columns:minmax(190px,1.15fr) minmax(150px,.85fr);align-items:center;gap:clamp(20px,5vw,75px);width:min(920px,90%);padding:44px 0 26px;max-height:100%}
+.cinePlayerInfo{text-align:left;min-width:0;animation:cineTextIn .7s .12s ease-out both}
+.cineTeamLine{display:flex;align-items:center;gap:10px;color:#cbd8eb;font-size:clamp(10px,1.3vw,15px);font-weight:750;letter-spacing:.02em;margin-bottom:7px}
+.cineClubLogo{width:42px;height:42px;object-fit:contain}
+.cineRating{display:flex;align-items:baseline;gap:9px;color:#f4f9ff;line-height:.79}
+.cineRating b{font:italic 1000 clamp(64px,10vw,138px)/.83 var(--display,Arial);letter-spacing:-.085em;text-shadow:0 0 26px color-mix(in srgb,var(--cineA) 50%,transparent);font-variant-numeric:tabular-nums}
+.cineRating span{font-weight:900;color:var(--cineA);font-size:clamp(15px,2.4vw,26px)}
+.cinePlayerInfo h3{font-size:clamp(24px,4.6vw,59px);line-height:.99;letter-spacing:-.055em;margin:12px 0 6px;font-weight:900;color:#fff;overflow-wrap:anywhere}
+.cinePlayerInfo p{font-size:clamp(13px,1.8vw,19px);margin:0 0 14px;color:var(--cineA);font-weight:750}
+.cineNew,.cineDuplicate{display:inline-block;border:1px solid #73dca565;border-radius:5px;background:#10352c;color:#9bffcf;padding:6px 8px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.cineDuplicate{background:#3d311b;color:#ffe19a;border-color:#ead38777}
+.cineCardFrame{width:min(100%,clamp(148px,25vw,255px),41vh);justify-self:center;position:relative;perspective:800px;animation:cineCardIn .76s cubic-bezier(.12,.75,.2,1) both;z-index:2}
+.cineArt{width:100%;border-radius:12px;position:relative;filter:drop-shadow(0 20px 22px #0009) drop-shadow(0 0 20px color-mix(in srgb,var(--cineA) 42%,transparent))}
+.cineArt .editionArtwork{width:100%;height:auto;aspect-ratio: .72;border-radius:10px;border:1px solid color-mix(in srgb,var(--cineA) 50%,transparent);overflow:hidden}
+.cineArt img{width:100%;height:100%;object-fit:contain;display:block}
+.cineNormalCard>.card{min-height:0!important;padding:12px!important;transform:none!important;border-radius:14px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--cineA) 35%,transparent))}
+.cineNormalCard .playerframe{height:clamp(60px,19vh,125px)!important}
+.cineNormalCard .playerimg{height:clamp(60px,19vh,125px)!important}
+.cineNormalCard .cardname{font-size:clamp(12px,1.8vw,17px)!important;min-height:0!important}
+.cineNormalCard .meta{font-size:9px!important}.cineNormalCard .ovr{font-size:36px!important}.cineNormalCard .stat{font-size:9px!important}
+.cineCardFloor{position:absolute;width:110%;height:10px;bottom:-20px;left:-5%;border-radius:50%;background:var(--cineA);opacity:.3;filter:blur(10px);z-index:-1}
+.cineSpecial{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--cineB) 25%,#090919),#050710 68%)}
+.cineSpecial .halo2{animation:cineSpecialRing 2s linear infinite}
+.cinePerfect{background:radial-gradient(ellipse at 58% 48%,color-mix(in srgb,var(--cineB) 42%,#0c0b1b),#090712 62%,#03050c 87%)}
+.cinePerfect .cineArena{animation:cineWorldIn 1.6s ease-out both}
+.cinePerfect .cineBeam{opacity:.95;width:43%;height:115%;filter:blur(13px)}
+.cinePerfect .beamLeft{left:0;animation:cinePerfectLightL 2.6s ease-out both}
+.cinePerfect .beamRight{right:0;animation:cinePerfectLightR 2.6s ease-out both}
+.cinePerfect .cineHalo{width:min(86vw,80vh,850px);border-color:color-mix(in srgb,var(--cineA) 48%,transparent);box-shadow:0 0 56px color-mix(in srgb,var(--cineA) 34%,transparent),inset 0 0 50px color-mix(in srgb,var(--cineA) 22%,transparent)}
+.cinePerfect .halo1{border-width:2px;animation:cinePerfectRing 2.6s .7s both}
+.cinePerfect .halo2{border-width:3px;border-style:dashed;animation:cinePerfectOrbit 4.5s .35s both}
+.cinePerfect .halo3{border-width:2px;animation:cineShock 2.2s 1.2s both}
+.cinePerfect .cineParticle{background:var(--cineA);border-radius:0;animation:cineFirework 3s calc(1.14s + var(--delay)) both}
+.cinePerfectBack{position:absolute;left:50%;top:48%;translate:-50% -50%;font:italic 1000 clamp(200px,45vw,650px)/.75 var(--display,Arial);letter-spacing:-.12em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--cineA) 38%,transparent);text-shadow:0 0 70px color-mix(in srgb,var(--cineA) 13%,transparent);opacity:.54;white-space:nowrap;pointer-events:none;animation:cineGiantNumber 3.9s cubic-bezier(.18,.7,.23,1) both;z-index:0}
+.cinePerfectBanner{z-index:4;top:5%;display:flex;align-items:center;gap:13px;color:#fff5d0;font-size:clamp(10px,1.4vw,16px);font-weight:1000;letter-spacing:.3em;text-shadow:0 0 20px #ffdfa2a0;animation:cineTextIn .7s .15s both}
+.cinePerfectBanner i,.cinePerfectFooter i{height:1px;width:clamp(25px,6vw,86px);background:linear-gradient(90deg,transparent,#ffe3a4,transparent);display:block;box-shadow:0 0 8px #ffe4a2}
+.cinePerfect .cinePresentation{width:min(1040px,91%);grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:clamp(25px,4vw,65px)}
+.cinePerfect .cinePlayerInfo{animation:cinePerfectInfo 1.05s 1.28s both}
+.cinePerfect .cineRating b{font-size:clamp(90px,15vw,198px);color:#fff1c6;background:linear-gradient(180deg,#fffef2 0%,#fce6b0 36%,#e6aa40 72%,#fff6d0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px #edbb68a0);text-shadow:none}
+.cinePerfect .cineRating span{color:#ffe3a1}
+.cinePerfect .cinePlayerInfo p{color:#ffeab5}
+.cinePerfect .cineCardFrame{width:min(100%,clamp(155px,28vw,320px),48vh);animation:cineLegendWalkout 2.25s .45s both}
+.cinePerfect .cineArt{filter:drop-shadow(0 25px 25px #000c) drop-shadow(0 0 34px color-mix(in srgb,var(--cineA) 59%,transparent))}
+.cinePerfect .cineArt:after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(112deg,transparent 25%,#fff6 45%,transparent 60%);transform:translateX(-35%);opacity:0;pointer-events:none;animation:cineCardGleam .95s 2s both}
+.cinePerfectFooter{position:absolute;bottom:5%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:11px;font-size:10px;letter-spacing:.23em;font-weight:900;color:#ffeabb;animation:cineTextIn .8s 2.1s both}
+.cineResults{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:clamp(15px,3.5vw,45px) clamp(14px,4vw,65px) max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0,#37305755,transparent 55%);color:white}
+.cineResultsHeading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 auto 20px;max-width:1380px}
+.cineResultsHeading h2{font-size:clamp(26px,4vw,45px);line-height:1.06;letter-spacing:-.055em;margin:5px 0 0}
+.cineBest{display:grid;gap:4px;text-align:right}.cineBest span{font-size:10px;font-weight:850;letter-spacing:.13em;color:#b9c4dc}.cineBest strong{font-size:clamp(19px,3vw,32px);color:#ffdfa2;font-weight:900;white-space:nowrap}
+#packModal #reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,164px),1fr));align-items:start;gap:clamp(9px,1.4vw,18px);max-width:1380px;margin:0 auto;overflow:visible}
+.cineResultCard{min-width:0;animation:cineResultIn .48s var(--resultDelay) both}
+#packModal #reveal .card{animation:none;min-height:0;transform:none}
+#packModal #reveal .perfectResult .editionCard{border-color:#ffdb8abf;box-shadow:0 0 22px #faca792d}
+#packModal #reveal .duplicateStamp{font-size:clamp(7px,.8vw,11px);padding:7px;max-width:95%;white-space:normal;text-align:center}
+.cineSummary{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:18px;margin:23px auto 0;max-width:1380px;background:#111625;border:1px solid #788ebc32;border-radius:12px;color:#c4cfe0;font-size:13px}
+.cineSummary b{color:#9af6c9;margin-right:4px;font-size:17px}
+.cineResultActions{display:flex;justify-content:center;margin:18px auto 0}
+#packModal #packContinue{min-width:min(100%,260px);padding:14px 24px}
+@keyframes cineAppear{from{opacity:0}to{opacity:1}}
+@keyframes cineLightL{to{transform:rotate(-13deg)}}
+@keyframes cineLightR{to{transform:rotate(13deg)}}
+@keyframes cineParticleDrift{0%{opacity:0;transform:translate(0,0) rotate(0)}22%{opacity:.8}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin))}}
+@keyframes cinePackArrival{from{opacity:0;transform:translateY(55px) rotateY(-65deg) scale(.68)}to{opacity:1;transform:translateY(0) rotateY(-7deg) rotateZ(-2deg) scale(1)}}
+@keyframes cineFoilShine{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes cineRipLeft{0%{transform:none;opacity:1}28%{transform:translateX(-14px) rotate(-8deg)}100%{transform:translate(-78%,-35%) rotate(-30deg) scale(.8);opacity:0}}
+@keyframes cineRipRight{0%{transform:none;opacity:1}28%{transform:translateX(14px) rotate(8deg)}100%{transform:translate(83%,-20%) rotate(30deg) scale(.8);opacity:0}}
+@keyframes cineSeam{0%{opacity:0;transform:scaleY(.1)}30%{opacity:.95;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1.2)}}
+@keyframes cineShock{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes cineFadeAway{to{opacity:0}}
+@keyframes cineTextIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes cineCardIn{from{opacity:0;transform:translateY(40px) rotateY(-54deg) scale(.83)}to{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+@keyframes cineSpecialRing{from{transform:rotate(0) scale(1.04)}to{transform:rotate(40deg) scale(1.04)}}
+@keyframes cineWorldIn{from{opacity:.25;transform:scale(1.2)}to{opacity:1;transform:scale(1)}}
+@keyframes cinePerfectLightL{0%{opacity:0;transform:rotate(-55deg)}45%{opacity:.9;transform:rotate(-18deg)}100%{transform:rotate(-29deg)}}
+@keyframes cinePerfectLightR{0%{opacity:0;transform:rotate(55deg)}45%{opacity:.9;transform:rotate(18deg)}100%{transform:rotate(29deg)}}
+@keyframes cinePerfectRing{0%{opacity:0;transform:scale(.25) rotate(-40deg)}36%{opacity:.92;transform:scale(1.02) rotate(0)}100%{opacity:.66;transform:scale(.84) rotate(20deg)}}
+@keyframes cinePerfectOrbit{0%{opacity:0;transform:scale(.6) rotate(-70deg)}37%{opacity:.75;transform:scale(1.04) rotate(0)}100%{opacity:.55;transform:scale(1.1) rotate(84deg)}}
+@keyframes cineFirework{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}65%{opacity:.8}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.35)}}
+@keyframes cineGiantNumber{0%{opacity:0;transform:scale(.6) translateY(40px)}30%{opacity:.9;transform:scale(1.06)}100%{opacity:.32;transform:scale(1)}}
+@keyframes cinePerfectInfo{0%{opacity:0;transform:translateX(-35px);filter:blur(7px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cineLegendWalkout{0%{opacity:0;transform:translateY(65px) translateZ(-210px) rotateY(64deg) scale(.52);filter:brightness(.32)}34%{opacity:1;transform:translateY(15px) rotateY(32deg) scale(.84);filter:brightness(.75)}72%{opacity:1;transform:translateY(-7px) rotateY(-10deg) scale(1.05);filter:brightness(1.18)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1);filter:brightness(1)}}
+@keyframes cineCardGleam{0%{opacity:0;transform:translateX(-25%)}35%{opacity:.8}100%{opacity:0;transform:translateX(25%)}}
+@keyframes cineResultIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+ .cineTop{height:64px;padding:0 10px;gap:5px}.cineTopBrand,.cineTopActions{gap:7px}.cineBrandMark{width:36px;height:36px;font-size:14px}.cineTopBrand small{font-size:8px;letter-spacing:.09em}
+ .cineCounter{display:none}#packModal .cineSkip{padding:8px 11px;font-size:11px}
+ .cinePresentation,.cinePerfect .cinePresentation{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;width:92%;padding:37px 0 23px;justify-items:center;text-align:center;height:100%;align-content:center;max-height:100%}
+ .cinePlayerInfo{text-align:center;align-self:center;width:100%;max-width:100%;padding:0 4px}
+ .cineTeamLine{justify-content:center;font-size:10px;margin-bottom:4px;gap:6px}.cineClubLogo{width:24px;height:24px}
+ .cineRating{justify-content:center;gap:5px}.cineRating b{font-size:clamp(45px,12vw,65px)}.cineRating span{font-size:13px}
+ .cinePlayerInfo h3{font-size:clamp(18px,6.2vw,30px);margin:5px 0 3px}.cinePlayerInfo p{font-size:12px;margin-bottom:5px}
+ .cineNew,.cineDuplicate{font-size:8px;padding:4px 6px}
+ .cineCardFrame,.cinePerfect .cineCardFrame{width:min(50vw,200px,35dvh);align-self:center}
+ .cineNormalCard>.card{padding:7px!important}.cineNormalCard .playerframe,.cineNormalCard .playerimg{height:clamp(48px,12dvh,96px)!important}.cineNormalCard .ovr{font-size:29px!important}
+ .cineNormalCard .stats{margin-top:5px}.cineNormalCard .stat{padding:3px 1px}
+ .cinePerfect .cineRating b{font-size:clamp(60px,17vw,88px)}
+ .cineTierBanner,.cinePerfectBanner{top:3%;font-size:9px;letter-spacing:.2em;gap:5px}
+ .cinePerfectFooter{bottom:2%;font-size:8px;letter-spacing:.15em;gap:5px}
+ .cinePerfectBack{font-size:clamp(200px,70vw,400px)}
+ .cineProgress{padding:9px 10px max(11px,env(safe-area-inset-bottom));gap:8px}
+ .cinePip{width:25px;height:25px;font-size:10px}
+ #packModal #reveal{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cineResultsHeading{margin-bottom:13px}.cineSummary{margin-top:15px;padding:10px;gap:6px 12px;font-size:11px}
+}
+@media(max-width:700px) and (max-height:680px){
+ .cinePresentation,.cinePerfect .cinePresentation{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-template-rows:auto;align-content:center;gap:8px;padding:24px 0}
+ .cinePlayerInfo{text-align:left;padding:0}.cineTeamLine,.cineRating{justify-content:flex-start}
+ .cineCardFrame,.cinePerfect .cineCardFrame{width:min(100%,40dvh,180px)}
+ .cinePerfect .cineRating b{font-size:62px}.cinePerfectFooter{display:none}
+}
+@media(max-height:500px) and (min-width:701px){
+ .cineTop{height:52px}.cineProgress{padding:6px}.cinePresentation,.cinePerfect .cinePresentation{padding:14px 0;max-width:75%}.cineIntroCopy{top:4%}.cineIntroCopy h3{font-size:25px}.cineOpeningLabel{bottom:4%}.cinePlayerInfo h3{font-size:26px}.cineRating b,.cinePerfect .cineRating b{font-size:75px}.cineTeamLine{margin-bottom:3px}.cineClubLogo{width:24px;height:24px}.cinePlayerInfo p{margin-bottom:5px}.cinePerfectFooter{display:none}
+}
+@media(prefers-reduced-motion:reduce){#packModal *,#packModal *:before,#packModal *:after{animation:none!important;transition:none!important}}

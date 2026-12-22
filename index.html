@@ -462,6 +462,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 @media(max-width:600px){.specialBioContent{grid-template-columns:1fr;gap:4px}.specialBioArtwork{width:min(64%,210px);margin:auto}.specialBioDialog{padding:14px}.specialBioCopy{padding:7px 0}.specialEditionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.editionCaption{flex-wrap:wrap}.editionCaption small{font-size:9px}.editionCaption b{font-size:11px}.editionBioButton{padding:5px 7px}}
 </style>
 <link rel="stylesheet" href="assets/arcade-theme.css?v=fresh-run-7">
+<link rel="stylesheet" href="assets/pack-cinematics.css?v=1">
 </head>
 <body>
 <div id="startScreen" class="startScreen show" aria-label="Ice Dynasty start screen">
@@ -525,10 +526,10 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 
 <section id="packs" class="page"><div class="panel"><div class="section-title"><div><div class="small">STORE</div><h2>Pack Central</h2></div><div class="sub">Animated reveals • special cards • duplicate rewards</div></div><div class="mini-grid pack-store">
 <div class="panel pack-offer pro"><span class="pack-graphic" aria-hidden="true">PRO</span><h2>Pro Pack</h2><p class="pack-price">5 cards · 350 coins</p><p class="sub">Collect NHL players and find rare cards.</p><button class="btn" onclick="openPack('pro')">Open Pack</button></div>
-<div class="panel pack-offer elite-offer"><span class="pack-graphic" aria-hidden="true">ELITE</span><h2>Elite Pack</h2><p class="pack-price">5 cards · 1000 coins</p><p class="sub">25% chance per card of a collector edition.</p><button class="btn gold" onclick="openPack('elite')">Open Elite</button></div>
+<div class="panel pack-offer elite-offer"><span class="pack-graphic" aria-hidden="true">ELITE</span><h2>Elite Pack</h2><p class="pack-price">5 cards · 1000 coins</p><p class="sub">45% chance per card of a collector edition.</p><button class="btn gold" onclick="openPack('elite')">Open Elite</button></div>
 <div class="panel pack-offer daily"><span class="pack-graphic" aria-hidden="true">DAILY</span><h2>Daily Pack</h2><p class="pack-price">3 cards · FREE</p><p class="sub">Once per run • all cards 80 OVR or below.</p><button class="btn green" onclick="openPack('daily')">Claim Free Pack</button></div>
 <div class="panel pack-offer goalie-offer"><span class="pack-graphic" aria-hidden="true">G</span><h2>Goalie Pack</h2><p class="pack-price">3 goalies · 500 coins</p><p class="sub">Every NHL goalie in the roster pool is eligible.</p><button class="btn" onclick="openPack('goalie')">Open Goalie Pack</button></div>
-</div><p class="sub" id="rosterSnapshotInfo"></p><details class="goalieDirectory"><summary>Browse the complete NHL goalie pool <span id="goaliePoolCount"></span></summary><div id="goaliePool" class="goalieDirectoryGrid"></div></details><div class="specialEditionPanel"><div class="section-title"><div><div class="small">ELITE PACK EXCLUSIVES</div><h2>Collector Cards</h2></div></div><p class="sub">Tap any card for its special bio. Each Elite Pack card has a 25% combined collector edition chance; all 12 editions are equally likely (about 2.08% each).</p><div class="specialEditionGrid" id="specialEditionShowcase"></div></div></div></section>
+</div><p class="sub" id="rosterSnapshotInfo"></p><details class="goalieDirectory"><summary>Browse the complete NHL goalie pool <span id="goaliePoolCount"></span></summary><div id="goaliePool" class="goalieDirectoryGrid"></div></details><div class="specialEditionPanel"><div class="section-title"><div><div class="small">ELITE PACK EXCLUSIVES</div><h2>Collector Cards</h2></div></div><p class="sub">Tap any card for its special bio. Each Elite Pack card has a 45% combined collector edition chance; all 12 editions are equally likely (3.75% each).</p><div class="specialEditionGrid" id="specialEditionShowcase"></div></div></div></section>
 
 <section id="collection" class="page"><div class="panel"><div class="section-title"><div><div class="small">MY CLUB</div><h2>Collection</h2></div><div id="collectionValue" class="pill">Value: 0</div></div><div class="filters"><input id="search" placeholder="Search player or team…" oninput="renderCollection()"><select id="sort" onchange="renderCollection()"><option value="ovr">Overall</option><option value="name">Name</option><option value="pts">Points</option><option value="rarity">Rarity</option></select><select id="filterPos" onchange="renderCollection()"><option value="">All positions</option><option>C</option><option>LW</option><option>RW</option><option>D</option><option>G</option></select><select id="filterEdition" onchange="renderCollection()"><option value="">All card editions</option><option value="exclusive">Collector editions</option><option value="standard">Other cards</option></select></div><div id="collectionGrid" class="grid"></div></div></section>
 
@@ -589,7 +590,14 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 </div>
 
 <dialog id="specialBioDialog" class="specialBioDialog" aria-labelledby="specialBioTitle"><button class="specialBioClose" type="button" onclick="closeSpecialBio()" aria-label="Close biography">×</button><div id="specialBioContent" class="specialBioContent"></div></dialog>
-<div id="packModal" class="modal"><div class="modalbox" style="text-align:center"><div id="packStage" class="pack">ICE<br>DYNASTY</div><div id="reveal" class="reveal"></div><div class="buttons" style="justify-content:center"><button id="packContinue" class="btn hidden" onclick="closePack()">Add to Collection</button></div></div></div>
+<div id="packModal" class="modal cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaPackName">
+ <div class="modalbox cinemaShell">
+  <header class="cineTop"><div class="cineTopBrand"><span class="cineBrandMark">BMB</span><div><small>PACK OPENING</small><h2 id="cinemaPackName">Pro Pack</h2></div></div><div class="cineTopActions"><span id="cineCounter" class="cineCounter" aria-live="polite">Preparing pack</span><button type="button" id="packSkip" class="btn secondary cineSkip" onclick="packCinema.skip()">Skip animation ›</button></div></header>
+  <div id="packStage" class="cinemaStage"></div>
+  <div id="cineProgress" class="cineProgress" aria-label="Reveal progress"></div>
+  <section id="cineResults" class="cineResults hidden" aria-label="Pack contents"><div class="cineResultsHeading"><div><small>PACK COMPLETE</small><h2>Pack contents</h2></div><div id="cineBest" class="cineBest"></div></div><div id="reveal" class="reveal"></div><div id="cineSummary" class="cineSummary"></div><div class="cineResultActions"><button type="button" id="packContinue" class="btn gold" onclick="closePack()">Continue to club</button></div></section>
+ </div>
+</div>
 <div id="toast" class="toast"></div>
 
 <script src="assets/nhl-roster.js"></script>
@@ -629,7 +637,7 @@ const SPECIAL_CARD_EDITIONS=[
  {editionId:'oettinger-wall',playerId:8479979,title:'The Wall',theme:'green',art:'assets/cards/oettinger-wall.webp',ovr:100,overlay:false,chemistry:100,headline:'The Wall',bio:'This emerald collector edition celebrates Oettinger’s size, precise positioning and ability to stay square to the shooter. A composed crease guardian who can track cross-ice passes and smother second chances.',attributes:{HGH:99,LOW:99,QCK:99,POS:99,RBC:98},label:'Dallas Stars • G / Hybrid'},
  {editionId:'binnington-between-pipes',playerId:8476412,title:'Between the Pipes',theme:'gold',art:'assets/cards/binnington-between-pipes.webp',ovr:100,overlay:false,chemistry:100,headline:'Between the Pipes',bio:'A tribute to Binnington’s Team Canada appearance at the 2025 4 Nations Face-Off. This edition celebrates his confident crease play, quick reactions and determination to make the next save when the pressure rises.',attributes:{HGH:99,LOW:99,QCK:99,POS:99,RBC:98},label:'Team Canada artwork • St. Louis Blues • G / Hybrid'}
 ];
-const SPECIAL_EDITION_PULL_CHANCE=.25;
+const SPECIAL_EDITION_PULL_CHANCE=.45;
 const STARTER_MAX_OVR=80;
 const GOALTENDERS=PLAYERS.filter(p=>p.pos==='G');
 const STARTER_POOL=PLAYERS.filter(p=>p.ovr<=STARTER_MAX_OVR);
@@ -712,7 +720,7 @@ function pickCards(n,elite=false,allowSpecialEditions=false,mode='standard'){
  return out;
 }
 function openPack(type){return openRunPack(type)}
-function closePack(){document.getElementById('packModal').classList.remove('show');checkObjectiveRewards();renderCollection();}
+function closePack(){if(window.packCinema?.active&&!window.packCinema.done){window.packCinema.skip();return}window.packCinema?.cancel();document.getElementById('packModal').classList.remove('show');checkObjectiveRewards();renderCollection();}
 function renderCollection(){const q=(document.getElementById('search')?.value||'').toLowerCase(),sort=document.getElementById('sort')?.value||'ovr',pos=document.getElementById('filterPos')?.value||'',edition=document.getElementById('filterEdition')?.value||'';let arr=state.collection.filter(p=>(p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)||(editionFor(p)?.title||'').toLowerCase().includes(q))&&(!pos||p.pos===pos)&&(!edition||(edition==='exclusive'?!!editionFor(p):!editionFor(p))));arr.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='rarity'?b.ovr-a.ovr:(b[sort]||0)-(a[sort]||0));document.getElementById('collectionGrid').innerHTML=arr.length?arr.map(card).join(''):'<div class="notice">Your collection is empty. Open a pack to start building your club.</div>';document.getElementById('collectionValue').textContent=`Value: ${state.collection.reduce((s,p)=>s+p.ovr*15,0).toLocaleString()} coins`;}
 function renderTeam(){const sel=document.getElementById('teamSelect');sel.innerHTML=Object.keys(TEAMS).map(n=>`<option ${n===state.userTeam?'selected':''}>${n}</option>`).join('');document.getElementById('teamChem').textContent=`${getChem()} chemistry`;document.getElementById('roster').innerHTML=state.userTeam?`<h3>${state.userTeam} Active Lineup</h3><div class="grid">${state.roster.length?state.roster.map(card).join(''):'<div class="notice">No active lineup yet. Open packs, then use Auto Build Lineup.</div>'}</div>`:'<div class="notice">Choose a franchise to begin.</div>';}
 function chooseTeam(){state.userTeam=document.getElementById('teamSelect').value;applyTeamTheme();save();renderTeam();toast(`${state.userTeam} selected — the interface now uses your franchise colors.`)}
@@ -1232,6 +1240,7 @@ function writeCurrentSlot(skipRender=false){
  if(!skipRender)renderSaveManager();
 }
 function resetFreshRun(){
+ window.packCinema?.cancel();
  const prefs=readRunPrefs(),fresh=ultimateFreshState();
  fresh.settings=Object.assign(fresh.settings,prefs.settings||{});
  fresh.musicUrl=typeof prefs.musicUrl==='string'?prefs.musicUrl:'';
@@ -1286,6 +1295,8 @@ clearMusicLink=function(){state.musicUrl='';writeCurrentSlot(true);document.getE
 // Duplicate player pulls are discarded immediately for exactly 1 coin each.
 function playerIdentityV6(p){return p?.id?`id:${p.id}`:`name:${String(p?.name||'').toLowerCase()}`}
 function openRunPack(type){
+ if(!window.packCinema){toast("Pack theatre is loading. Try again.");return}
+ if(window.packCinema.active)return;
  const prices={elite:1000,pro:350,goalie:500,daily:0};
  if(!Object.hasOwn(prices,type))return;
  const cost=prices[type];
@@ -1306,15 +1317,8 @@ function openRunPack(type){
   }
  }
  state.stats.packs++;
- const m=document.getElementById('packModal'),stage=document.getElementById('packStage'),rev=document.getElementById('reveal'),cont=document.getElementById('packContinue');
- m.classList.add('show');stage.style.display='grid';stage.className='pack';rev.innerHTML='';cont.classList.add('hidden');cont.textContent='Continue';
- setTimeout(()=>stage.classList.add('opening'),100);
- setTimeout(()=>{
-  stage.style.display='none';
-  rev.innerHTML=revealItems.map(({p,duplicate})=>duplicate?`<div class="duplicateWrap">${card(p)}<div class="duplicateStamp">DUPLICATE • DISCARDED +1 🪙</div></div>`:card(p)).join('')+`<div class="packSummary">${uniqueCount} new card${uniqueCount===1?'':'s'} kept • ${duplicateCount} duplicate${duplicateCount===1?'':'s'} discarded • +${duplicateCount} coin${duplicateCount===1?'':'s'}</div>`;
-  cont.classList.remove('hidden');
- },1250);
  save();
+ window.packCinema.start(type,revealItems,{duplicateCount,uniqueCount});
 };
 
 // Club Pulse: morale, streak, rivalry and challenge.
@@ -1381,6 +1385,7 @@ setTimeout(()=>{if(!window.__introCleared)document.getElementById('tutorial')?.c
 </script>
 
 
+<script src="assets/pack-cinematics.js?v=1"></script>
 <script id="mobileEditionScript">
 (function(){
   'use strict';
