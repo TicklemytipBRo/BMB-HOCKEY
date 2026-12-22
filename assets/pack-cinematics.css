@@ -168,7 +168,7 @@ body.packTheatreOpen{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){#packModal *,#packModal *:before,#packModal *:after{animation:none!important;transition:none!important}}
 
-/* McDavid-only video walkout: slide in during the final second, settle in a gentle ripple. */
+/* Collector video walkout: slide in during the final second, settle in a gentle ripple. */
 .cineMcDavid{background:radial-gradient(ellipse at 50% 48%,#183456,#071020 56%,#03050b 86%)}
 .mcGoalVideoLayer{position:absolute;inset:0;z-index:0;overflow:hidden;background:#000;transition:opacity .85s ease-out,filter .85s ease-out;opacity:1}
 .mcGoalVideo{display:block;width:100%;height:100%;object-fit:contain;background:#000}
@@ -200,3 +200,12 @@ body.packTheatreOpen{overflow:hidden}
 @media(max-width:600px){.mcGoalCard{width:min(57vw,235px,40dvh)}.mcGoalCaption{gap:4px}.mcGoalCaption>span:not(.cineNew):not(.cineDuplicate){font-size:9px}.mcGoalReveal{gap:8px}.mcGoalVideo{object-fit:contain}}
 @media(max-height:540px) and (orientation:landscape){.mcGoalCard{width:min(32dvh,180px)}.mcGoalCaption{gap:3px}.mcGoalCaption strong{font-size:18px}.mcGoalReveal{gap:3px}}
 @media(prefers-reduced-motion:reduce){.cineMcDavid .mcGoalCard,.cineMcDavid .mcGoalArt,.cineMcDavid .mcGoalCaption,.cineMcDavid .mcGoalRing{animation:none!important}.cineMcDavid.goal-arriving .mcGoalCard,.cineMcDavid.goal-arriving .mcGoalCaption{transform:none;opacity:1}}
+
+/* Bouchard: Oilers-orange sparks around the same blue-ice video entrance. */
+.cineBouchard .mcGoalBadge{border-color:#ffb06c90;color:#ffe0b5;background:#28160cc9}
+.cineBouchard .mcGoalBadge i{background:#ffb16d;box-shadow:0 0 12px #ff852f}
+.cineBouchard .mcGoalArt{filter:drop-shadow(0 17px 25px #000c) drop-shadow(0 0 23px #55bfff66) drop-shadow(0 0 12px #fa822c70)}
+.cineBouchard .mcGoalArt .editionArtwork{aspect-ratio:auto;border-color:#ffbe7290}
+.cineBouchard .mcGoalArt img{height:auto;max-height:52dvh;object-fit:contain}
+.cineBouchard .mcGoalRing{border-color:#ffbd75;box-shadow:0 0 30px #ff862c90}
+.cineBouchard .mcGoalCaption>span:not(.cineNew):not(.cineDuplicate){color:#ffd0a8}
