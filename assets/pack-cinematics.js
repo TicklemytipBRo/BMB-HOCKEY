@@ -73,7 +73,7 @@
   video.addEventListener('playing',()=>{if(live())started=true;});
   video.addEventListener('timeupdate',()=>{
    if(!live())return;
-   const end=Number.isFinite(video.duration)?video.duration:8.4;
+   const end=Number.isFinite(video.duration)&&video.duration>0?video.duration:(e.goalDuration||8.4);
    if(video.currentTime>=Math.max(0,end-1.1))arrive();
   });
   video.addEventListener('ended',complete,{once:true});video.addEventListener('error',fallback,{once:true});
@@ -88,7 +88,7 @@
   }catch(e){fallback();}
   // Never trap the pack queue if the device cannot play or download the clip.
   later(()=>{if(live()&&!started)fallback();},5000);
-  later(()=>{if(live()&&!ended)fallback();},18000);
+  later(()=>{if(live()&&!ended)fallback();},Math.max(18000,((e.goalDuration||8.4)+10)*1000));
  }
  function revealOne(index,skipGoalVideo=false){
   if(!current)return;

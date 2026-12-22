@@ -462,7 +462,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 @media(max-width:600px){.specialBioContent{grid-template-columns:1fr;gap:4px}.specialBioArtwork{width:min(64%,210px);margin:auto}.specialBioDialog{padding:14px}.specialBioCopy{padding:7px 0}.specialEditionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.editionCaption{flex-wrap:wrap}.editionCaption small{font-size:9px}.editionCaption b{font-size:11px}.editionBioButton{padding:5px 7px}}
 </style>
 <link rel="stylesheet" href="assets/arcade-theme.css?v=fresh-run-7">
-<link rel="stylesheet" href="assets/pack-cinematics.css?v=4">
+<link rel="stylesheet" href="assets/pack-cinematics.css?v=5">
 <link rel="stylesheet" href="assets/dynasty-hub.css?v=1">
 <link rel="stylesheet" href="assets/music-dock.css?v=1">
 </head>
@@ -630,7 +630,7 @@ const PLAYERS=Array.isArray(window.NHL_ROSTER_SNAPSHOT)&&window.NHL_ROSTER_SNAPS
  window.NHL_ROSTER_SNAPSHOT.map(row=>{const [id,name,team,pos,birthDate,headshot,gp,g,a,pts,savePct,wins,number]=row;return {id,name,team,pos,birthDate,headshot,age:rosterAge(birthDate),gp,g,a,pts,savePct,wins,number,ovr:rosterRating(row),rosterDate:ROSTER_DATE}}):LEGACY_PLAYERS;
 const SPECIAL_CARD_EDITIONS=[
  {editionId:'mcdavid-ice-special',playerId:8478402,title:'Special Card',theme:'ice',art:'assets/cards/mcdavid-special.webp',goalVideo:'assets/videos/mcdavid-goal.mp4',headline:'The Icebreaker',bio:'The rink opens up when number 97 gets the puck. This electric edition celebrates McDavid’s explosive acceleration, effortless puck control and ability to find passing lanes before defenders can react. An elite rush creator who can turn a single stride into a scoring chance.',attributes:{SKT:99,SHT:99,HND:99,CHK:95,DEF:96},label:'Edmonton Oilers • C / Playmaker'},
- {editionId:'bouchard-bomb',playerId:8480803,title:'The Bouch Bomb',theme:'ice',art:'assets/cards/bouchard-bomb.webp',ovr:100,overlay:false,chemistry:100,headline:'The Bouch Bomb',bio:'The blue line is his launchpad. This collector edition celebrates Bouchard’s booming point shot, composed puck movement and instinct for creating openings on the power play. From the first outlet pass to a late-game blast through traffic, number 2 turns defense into offense.',attributes:{SKT:94,SHT:93,HND:96,CHK:92,DEF:98},label:'Edmonton Oilers • RD / Offensive defenseman'},
+ {editionId:'bouchard-bomb',playerId:8480803,title:'The Bouch Bomb',theme:'ice',art:'assets/cards/bouchard-bomb.webp',goalVideo:'assets/videos/bouchard-goal.mp4',goalDuration:12.5,ovr:100,overlay:false,chemistry:100,headline:'The Bouch Bomb',bio:'The blue line is his launchpad. This collector edition celebrates Bouchard’s booming point shot, composed puck movement and instinct for creating openings on the power play. From the first outlet pass to a late-game blast through traffic, number 2 turns defense into offense.',attributes:{SKT:94,SHT:93,HND:96,CHK:92,DEF:98},label:'Edmonton Oilers • RD / Offensive defenseman'},
  {editionId:'draisaitl-germany-totw',playerId:8477934,title:'Team of the Week',theme:'gold',art:'assets/cards/draisaitl-germany-totw.webp',headline:'The German Finisher',bio:'A tribute to Draisaitl’s dangerous scoring touch and German hockey heritage. A powerful center with patient puck protection, intelligent distribution and a lethal finishing instinct. This edition is built for the player who creates a chance from nothing and makes the final shot count.',attributes:{SKT:95,SHT:96,HND:95,CHK:94,DEF:93},label:'Germany special artwork • Edmonton Oilers • C'},
  {editionId:'crosby-special',playerId:8471675,title:'Special Card',theme:'gold',art:'assets/cards/crosby-special.webp',ovr:96,overlay:false,headline:'The Captain',bio:'The captain who makes every shift matter. Crosby’s collector edition celebrates his relentless puck protection, clever positioning and ability to create chances in tight spaces. His all-around game makes him a dependable center on any line, whether setting up a teammate or finishing the play himself.',attributes:{SKT:96,SHT:95,HND:96,CHK:92,DEF:95},label:'Pittsburgh Penguins • C / Two-way playmaker'},
  {editionId:'random-guy',playerId:null,base:{name:'Random Guy',team:'NONE',pos:'C',id:null,ovr:0,age:null,g:0,a:0,pts:0},title:'Random Guy',theme:'mono',art:'assets/cards/random-guy.webp',ovr:0,overlay:false,chemistry:0,headline:'The Accidental Call-Up',bio:'Nobody knows how he got a contract. He has no team, no scouting report, no chemistry and absolutely no idea what he is doing out there. A legendary novelty collectible for the brave manager who puts comedy ahead of the scoreboard.',attributes:{SKT:0,SHT:0,HND:0,CHK:0,DEF:0},label:'No team • C / Novelty card'},
@@ -1393,7 +1393,7 @@ setTimeout(()=>{if(!window.__introCleared)document.getElementById('tutorial')?.c
 </script>
 
 
-<script src="assets/pack-cinematics.js?v=4"></script>
+<script src="assets/pack-cinematics.js?v=5"></script>
 <script src="assets/dynasty-hub.js?v=1"></script>
 <script src="assets/music-dock.js?v=1"></script>
 <script id="mobileEditionScript">

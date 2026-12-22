@@ -209,3 +209,12 @@ body.packTheatreOpen{overflow:hidden}
 .cineBouchard .mcGoalArt img{height:auto;max-height:52dvh;object-fit:contain}
 .cineBouchard .mcGoalRing{border-color:#ffbd75;box-shadow:0 0 30px #ff862c90}
 .cineBouchard .mcGoalCaption>span:not(.cineNew):not(.cineDuplicate){color:#ffd0a8}
+
+/* Bouchard drops from ABOVE the frame; McDavid keeps the original bottom entrance. */
+.cineBouchard .mcGoalCard{transform:translateY(-105dvh);transform-origin:50% 20%}
+.cineBouchard.goal-arriving .mcGoalCard{animation:bouchardGoalDrop 1.12s cubic-bezier(.2,.76,.24,1) both}
+.cineBouchard .mcGoalArt{transform-origin:50% 7%}
+.cineBouchard.goal-finished .mcGoalArt{animation:bouchardTopRipple 1.02s .1s ease-out both}
+.cineBouchard .mcGoalRing{top:33%}
+@keyframes bouchardGoalDrop{0%{transform:translateY(-105dvh) scale(.93);opacity:0}16%{opacity:1}70%{transform:translateY(11px) scale(1.02);opacity:1}85%{transform:translateY(-4px) scale(.998)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes bouchardTopRipple{0%,100%{transform:scale(1) rotate(0)}19%{transform:scaleX(1.035) scaleY(.975) rotate(-.65deg)}38%{transform:scaleX(.986) scaleY(1.023) rotate(.5deg)}59%{transform:scaleX(1.012) scaleY(.991) rotate(-.23deg)}78%{transform:scaleX(.997) scaleY(1.004) rotate(.09deg)}}
