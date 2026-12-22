@@ -5,10 +5,11 @@
  const PACKS={pro:{name:'Pro Pack',short:'PRO',accent:'#65dcff',secondary:'#bd8aff'},elite:{name:'Elite Pack',short:'ELITE',accent:'#ffda82',secondary:'#bf81ff'},daily:{name:'Free Pack',short:'DAILY',accent:'#7affbd',secondary:'#65dcff'},goalie:{name:'Goalie Pack',short:'GOALIE',accent:'#6cbaff',secondary:'#8cfaff'}};
  const THEMES={ice:['#91e5ff','#4777ff'],gold:['#ffdc83','#e79136'],green:['#8effbd','#17c78d'],burgundy:['#fba5c9','#a94169'],mono:['#c9d0e2','#64738d']};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let sequence=0,timers=[],current=null,previousFocus=null,audio=null;
+ let sequence=0,timers=[],current=null,previousFocus=null,audio=null,activeGoalVideo=null;
  const sounding=new Set();
  const reduced=()=>state.settings?.motion==='reduced'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
- const clear=()=>{sequence++;timers.forEach(clearTimeout);timers=[];for(const o of sounding){try{o.stop()}catch(e){}}sounding.clear();};
+ const releaseGoalVideo=()=>{const v=activeGoalVideo;activeGoalVideo=null;if(!v)return;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}};
+ const clear=()=>{sequence++;releaseGoalVideo();timers.forEach(clearTimeout);timers=[];for(const o of sounding){try{o.stop()}catch(e){}}sounding.clear();};
  const later=(fn,ms)=>{const ticket=sequence;timers.push(setTimeout(()=>{if(ticket===sequence)fn()},ms));};
  function soundMode(mode){
   if(!state.settings?.uiSounds||reduced())return;
@@ -51,7 +52,45 @@
   later(()=>{stage.classList.add('cineTearing');soundMode('tear')},950);
   later(()=>revealOne(0),1720);
  }
- function revealOne(index){
+ // The supplied McDavid goal has a dedicated, synchronized collector-card walkout.
+ function mcDavidGoal(index,item,e){
+  const stage=$('packStage'),p=item.p,ticket=sequence;
+  stage.className='cinemaStage cineMcDavid';
+  const duplicate=item.duplicate?'<span class="cineDuplicate">DUPLICATE · +1 COIN</span>':'<span class="cineNew">ADDED TO COLLECTION</span>';
+  stage.innerHTML='<div class="mcGoalVideoLayer"><video class="mcGoalVideo" playsinline preload="auto" aria-label="Connor McDavid goal highlight"></video></div><div class="mcGoalVeil" aria-hidden="true"></div><div class="mcGoalBadge"><i></i><span>THE ICEBREAKER</span></div><div class="mcGoalReveal"><div class="mcGoalRing" aria-hidden="true"></div><div class="mcGoalCard"><div class="mcGoalArt">'+specialEditionArt(e).replace('loading="lazy"','loading="eager"')+'</div></div><div class="mcGoalCaption"><strong>'+esc(p.name)+'</strong><span>100 OVR · COLLECTOR EDITION</span>'+duplicate+'</div></div>';
+  const video=stage.querySelector('.mcGoalVideo');
+  if(!video){revealOne(index,true);return;}
+  activeGoalVideo=video;
+  let started=false,arriving=false,ended=false;
+  const live=()=>current&&!current.done&&ticket===sequence&&activeGoalVideo===video;
+  const fallback=()=>{if(!live()||ended)return;releaseGoalVideo();revealOne(index,true);};
+  const arrive=()=>{if(!live()||arriving)return;arriving=true;stage.classList.add('goal-arriving');};
+  const complete=()=>{
+   if(!live()||ended)return;
+   ended=true;arrive();stage.classList.add('goal-finished');soundMode('perfect');
+   later(()=>{if(!live())return;releaseGoalVideo();paintProgress(index+1);revealOne(index+1);},2800);
+  };
+  video.addEventListener('playing',()=>{if(live())started=true;});
+  video.addEventListener('timeupdate',()=>{
+   if(!live())return;
+   const end=Number.isFinite(video.duration)?video.duration:8.4;
+   if(video.currentTime>=Math.max(0,end-1.1))arrive();
+  });
+  video.addEventListener('ended',complete,{once:true});video.addEventListener('error',fallback,{once:true});
+  video.muted=!state.settings?.uiSounds;
+  video.src='assets/videos/mcdavid-goal.mp4';
+  try{
+   const playback=video.play();
+   if(playback&&typeof playback.catch==='function')playback.catch(()=>{
+    if(!live())return;video.muted=true;
+    try{const retry=video.play();if(retry&&typeof retry.catch==='function')retry.catch(fallback);}catch(e){fallback();}
+   });
+  }catch(e){fallback();}
+  // Never trap the pack queue if the device cannot play or download the clip.
+  later(()=>{if(live()&&!started)fallback();},5000);
+  later(()=>{if(live()&&!ended)fallback();},18000);
+ }
+ function revealOne(index,skipGoalVideo=false){
   if(!current)return;
   if(index>=current.items.length){finish();return}
   const item=current.items[index],p=item.p,e=editionFor(p),perfect=p.ovr===100,special=!!p.special||p.ovr>=94;
@@ -61,6 +100,7 @@
   stage.className='cinemaStage '+(perfect?'cinePerfect':special?'cineSpecial':'cineRegular');
   $('cineCounter').textContent='Card '+(index+1)+' of '+current.items.length;
   paintProgress(index,index);
+  if(!skipGoalVideo&&perfect&&e?.editionId==='mcdavid-ice-special'){mcDavidGoal(index,item,e);return;}
   const grade=perfect?'100 OVR COLLECTOR':e?'COLLECTOR EDITION':p.ovr>=94?'ELITE PLAYER':p.ovr>=88?'RARE PLAYER':'PLAYER CARD';
   const club=FULL_TEAM_NAMES[p.team]||p.team||'No team', title=e?.title||rarity(p);
   const logo=p.team&&TEAMCOLORS[p.team]?'<img class="cineClubLogo" src="https://assets.nhle.com/logos/nhl/svg/'+esc(p.team)+'_light.svg" alt="" onerror="this.hidden=true">':'';
