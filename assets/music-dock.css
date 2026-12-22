@@ -1,0 +1,47 @@
+/* Soundtrack mini-player: the actual cover is the minimized control. */
+#musicDock{--music-edge:#adbcf64d;--music-mini:72px;overflow:hidden;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),border-radius .25s,box-shadow .2s}
+#musicDock .musicHead{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:11px;text-align:left;padding:11px 13px;min-height:67px;background:linear-gradient(120deg,#23203ee8,#101b2ae8);border:0;color:#fff;cursor:pointer;box-shadow:none;border-radius:0;outline-offset:-3px}
+#musicDock .musicHead:hover{background:linear-gradient(120deg,#2f2b52,#18293e);transform:none}
+#musicDock .musicHead:focus-visible{outline:2px solid #91e7ff;outline-offset:-3px}
+#musicDock .musicArtwork{position:relative;display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;overflow:hidden;isolation:isolate;border-radius:10px;background:linear-gradient(140deg,#5140b3,#0b83b0 94%);box-shadow:0 4px 14px #0007;border:1px solid #ffffff30;transition:border-radius .2s;box-sizing:border-box}
+#musicDock[data-service=spotify].has-music .musicArtwork{background:linear-gradient(145deg,#25d478,#063e31 64%,#031d21)}
+#musicDock[data-service=apple].has-music .musicArtwork{background:linear-gradient(145deg,#ff657d,#dd2255 62%,#592042)}
+#musicDock .musicCoverImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#17243b;z-index:1}
+#musicDock .musicCoverImage[hidden]{display:none!important}
+#musicDock .musicCoverFallback{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;color:white;font-size:23px;font-weight:900;text-shadow:0 3px 8px #0005}
+#musicDock .musicCoverFallback.is-disc:before{content:'';width:65%;height:65%;position:absolute;border:1px solid #ffffff73;border-radius:50%;box-shadow:inset 0 0 0 4px #ffffff12,inset 0 0 0 9px #0002}
+#musicDock .musicCoverFallback.is-disc:after{content:'♪';position:absolute;line-height:1;font-size:21px}
+#musicDock .musicCoverFallback.is-list:before{content:'♫';font-size:25px}
+#musicDock .musicCoverFallback.is-track:before{content:'♪';font-size:25px}
+#musicDock .musicTitleBlock{display:grid;gap:2px;flex:1;min-width:0}
+#musicDock #musicHeadTitle{font-size:14px;font-weight:900;letter-spacing:.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musicDock #musicMiniStatus{display:block!important;color:#adbedc;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+#musicDock .musicChevron{font-size:18px;line-height:1;color:#bccbea;flex:none}
+#musicDock .musicProviderDot{display:none}
+#musicDock .musicBody{display:block!important;position:relative;max-height:min(650px,calc(100dvh - 112px));overflow:auto;scrollbar-width:thin;padding:11px}
+#musicDock .musicPlayer iframe{display:block}
+#musicDock .musicCoverTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff17}
+#musicDock .musicCoverTools[hidden]{display:none!important}
+#musicDock .musicCoverTools button{padding:7px 10px;font-size:11px}
+#musicDock .musicCoverTools label{font-size:10px;color:#a9b8d2;line-height:1.35}
+#musicDock.collapsed{width:var(--music-mini)!important;height:var(--music-mini)!important;border-radius:15px!important;overflow:hidden;box-shadow:0 9px 32px #0009,0 0 0 1px #ffffff20;max-height:none!important}
+#musicDock.collapsed:hover{box-shadow:0 10px 34px #000a,0 0 18px #9b92f96b,0 0 0 1px #ffffff45}
+#musicDock.collapsed .musicHead{display:grid!important;place-items:center;padding:0!important;width:100%;height:100%;min-height:0;background:transparent!important;position:relative;z-index:2}
+#musicDock.collapsed .musicArtwork{width:100%;height:100%;border:0;border-radius:14px;box-shadow:none}
+#musicDock.collapsed .musicCoverFallback{font-size:30px}
+#musicDock.collapsed .musicCoverFallback.is-disc:after{font-size:32px}
+#musicDock.collapsed .musicCoverFallback.is-list:before,#musicDock.collapsed .musicCoverFallback.is-track:before{font-size:31px}
+#musicDock.collapsed .musicTitleBlock,#musicDock.collapsed .musicChevron{display:none!important}
+#musicDock.collapsed .musicProviderDot{display:grid;place-items:center;width:20px;height:20px;position:absolute;right:4px;bottom:4px;z-index:3;border:1px solid #ffffff78;border-radius:50%;font-size:10px;font-weight:900;color:white;background:#172439;box-shadow:0 2px 6px #000a}
+#musicDock.collapsed:not(.has-music) .musicProviderDot{display:none}
+#musicDock[data-service=spotify] .musicProviderDot{background:#087c46}
+#musicDock[data-service=apple] .musicProviderDot{background:#d82456}
+/* Keep the existing iframe connected, sized, and rendered behind the mini control.
+   Don't use display:none or rebuild the iframe when collapsing. */
+#musicDock.collapsed .musicBody{display:block!important;position:absolute!important;left:0;top:0;width:min(430px,calc(100vw - 36px));max-height:none;overflow:visible;opacity:0;pointer-events:none;clip-path:inset(100%);z-index:-1}
+body.mobileBuild #musicDock.collapsed{left:auto!important;right:10px!important;bottom:calc(var(--mobile-nav-h) + var(--mobile-safe-bottom) + 8px)!important;--music-mini:64px}
+body.mobileBuild #musicDock:not(.collapsed) .musicBody{max-height:min(58dvh,580px)}
+@media(max-width:700px){#musicDock{--music-mini:64px}}
+@media(prefers-reduced-motion:reduce){#musicDock{transition:none}}
+
+#musicDock #musicCoverReset[hidden]{display:none!important}

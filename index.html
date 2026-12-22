@@ -464,6 +464,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 <link rel="stylesheet" href="assets/arcade-theme.css?v=fresh-run-7">
 <link rel="stylesheet" href="assets/pack-cinematics.css?v=3">
 <link rel="stylesheet" href="assets/dynasty-hub.css?v=1">
+<link rel="stylesheet" href="assets/music-dock.css?v=1">
 </head>
 <body>
 <div id="startScreen" class="startScreen show" aria-label="Ice Dynasty start screen">
@@ -576,10 +577,11 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
 </div>
 
 <div id="musicDock" class="musicDock collapsed">
-  <div class="musicHead" onclick="toggleMusicDock()">
-    <div class="appleMark">♫ GAME SOUNDTRACK</div><div id="musicMiniStatus" class="small">SPOTIFY / APPLE</div>
-  </div>
-  <div class="musicBody">
+  <button id="musicHeadButton" type="button" class="musicHead" onclick="toggleMusicDock()" aria-expanded="false" aria-controls="musicDockBody" aria-label="Open soundtrack">
+    <span class="musicArtwork"><span id="musicCoverFallback" class="musicCoverFallback is-track" aria-hidden="true"></span><img id="musicCoverImage" class="musicCoverImage" alt="" hidden></span>
+    <span class="musicTitleBlock"><span id="musicHeadTitle">Game soundtrack</span><span id="musicMiniStatus">SPOTIFY / APPLE</span></span><span class="musicChevron" aria-hidden="true">⌄</span><span id="musicProviderDot" class="musicProviderDot" aria-hidden="true"></span>
+  </button>
+  <div class="musicBody" id="musicDockBody" aria-hidden="true" inert>
     <div class="musicServiceTabs">
       <button id="spotifyServiceBtn" class="musicService active" onclick="event.stopPropagation();setMusicService('spotify')">Spotify</button>
       <button id="appleServiceBtn" class="musicService" onclick="event.stopPropagation();setMusicService('apple')">Apple Music</button>
@@ -587,6 +589,7 @@ body.mobileBuild .mobileMoreTools{display:grid;grid-template-columns:1fr 1fr;gap
     <div class="musicSetup"><input id="musicUrl" placeholder="Paste a Spotify playlist link…"><button class="btn" onclick="event.stopPropagation();loadMusicLink()">Load</button></div>
     <div id="musicStatus" class="musicStatus">Spotify playlists can play inside the game. Apple Music links open in Apple Music.</div>
     <div id="musicPlayer" class="musicPlayer"></div>
+    <div id="musicCoverTools" class="musicCoverTools" hidden><label id="musicCoverLabel">Cover artwork</label><div><button type="button" class="btn secondary" id="musicCoverChoose">Choose cover</button> <button type="button" class="btn secondary" id="musicCoverReset" hidden>Use original</button></div><input id="musicCoverPicker" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div>
     <div class="buttons"><button class="btn secondary" onclick="openMusicExternally()">Open Service</button><button class="btn secondary" onclick="clearMusicLink()">Clear</button></div>
   </div>
 </div>
@@ -1391,6 +1394,7 @@ setTimeout(()=>{if(!window.__introCleared)document.getElementById('tutorial')?.c
 
 <script src="assets/pack-cinematics.js?v=3"></script>
 <script src="assets/dynasty-hub.js?v=1"></script>
+<script src="assets/music-dock.js?v=1"></script>
 <script id="mobileEditionScript">
 (function(){
   'use strict';
