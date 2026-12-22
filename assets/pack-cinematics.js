@@ -44,7 +44,7 @@
  }
  function packOpening(){
   const pack=current.pack,stage=$('packStage');
-  colors(pack.accent,pack.secondary);stage.className='cinemaStage cineIntro';
+  colors(pack.accent,pack.secondary);stage.className='cinemaStage cineIntro';stage.dataset.pack=pack.short.toLowerCase().split(' ')[0];
   const foil='<div class="cineFoilFace"><div class="cineFoilTop">BMB HOCKEY</div><div class="cineFoilEmblem"><span></span><b>BMB</b><span></span></div><strong>'+pack.short+'</strong><small>PLAYER COLLECTION</small><div class="cineFoilBottom">'+current.items.length+' PLAYER CARDS</div></div>';
   stage.innerHTML=arena()+'<div class="cineIntroCopy"><small>THE ICE IS YOURS</small><h3>'+pack.name+'</h3></div><div class="cineFoilWrap"><div class="cineFoilHalf cineFoilLeft">'+foil+'</div><div class="cineFoilHalf cineFoilRight">'+foil+'</div><i class="cineTearLine"></i></div><div class="cineOpeningLabel">UNSEALING PACK</div>';
   $('cineCounter').textContent='Opening pack';paintProgress(0);soundMode('start');
