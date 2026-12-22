@@ -274,3 +274,19 @@ input[type=range],input[type=checkbox]{accent-color:#a58bff}
 @media(min-width:901px) and (max-width:1249px){.specialEditionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:901px){.commandDock b{display:none}.musicDock.collapsed{width:158px}.musicDock.collapsed .appleMark{font-size:10px;line-height:1.25}.musicDock.collapsed .small{font-size:9px}}
 .section-title{flex-wrap:wrap}
+
+ /* Fresh run / goalie pack expansion */
+ .card.editionCard.edition-green{background:#183d2c;border-color:#6fe2a28f}
+ .edition-green .editionBioButton{background:#184b33;color:#a1ffd0;border-color:#6fe2a28f}
+ .card.editionCard.edition-burgundy{background:#462639;border-color:#d998b6a0}
+ .edition-burgundy .editionBioButton{background:#662842;color:#ffcce1;border-color:#d998b6a0}
+ .pack-offer.goalie-offer{background:radial-gradient(circle at 90% 5%,#78e8ff88,transparent 45%),linear-gradient(145deg,#144c82,#242d58 55%,#30284a);border-color:#81dfff99;--pack-color:#9ceaff}
+ .pack-store{grid-template-columns:repeat(2,minmax(0,1fr))}
+ @media(min-width:1500px){.pack-store{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @media(max-width:680px){.pack-store{grid-template-columns:1fr}}
+ .goalieDirectory{margin:14px 0;padding:15px;border:1px solid #a6deff44;background:#12294288;border-radius:14px}
+ .goalieDirectory summary{cursor:pointer;font-weight:800;color:#c8f2ff;line-height:1.5}
+ .goalieDirectoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:12px}
+ .goalieDirectoryGrid>div{padding:10px;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff12;min-width:0}
+ .goalieDirectoryGrid b{display:block;font-size:13px;overflow-wrap:anywhere}
+ .goalieDirectoryGrid small{display:block;color:#a1c8dc;margin-top:3px}
